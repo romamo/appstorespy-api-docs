@@ -81,7 +81,7 @@ def item(path: str, method: str, op: dict, spec: dict) -> dict:
             "path": segments,
             "query": query,
         },
-        "description": op.get("description", ""),
+        "description": describe(op),
     }
     variables = [
         {
@@ -102,6 +102,16 @@ def item(path: str, method: str, op: dict, spec: dict) -> dict:
             "options": {"raw": {"language": "json"}},
         }
     return {"name": op.get("summary", path), "request": request, "response": []}
+
+
+def describe(op: dict) -> str:
+    """The operation's description, ending with its price from `x-cost-credits` and `x-cost-unit`."""
+    description = op.get("description", "")
+    if "x-cost-credits" not in op:
+        return description
+    credits = op["x-cost-credits"]
+    cost = f"Cost: {credits} credit{'' if credits == 1 else 's'} per {op['x-cost-unit']}"
+    return f"{description}\n\n{cost}" if description else cost
 
 
 def resolve(param: dict, spec: dict) -> dict:

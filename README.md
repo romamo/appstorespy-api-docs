@@ -54,6 +54,34 @@ Create, rename and revoke keys at [appstorespy.com/profile/api](https://appstore
 | `402` | The credit balance does not cover the call, or the paid subscription is not active: the body says which |
 | `403` | The endpoint is not in your plan; the body names the plan it needs |
 
+## Pricing
+
+Calls cost credits from your plan's monthly allowance. Every price has a unit: most
+operations cost their price once per call, and two things are priced per app instead.
+
+| What | Unit | Price | Limits |
+|---|---|---|---|
+| `GET /{store}/estimates` | app: each distinct id in `id` | 1 credit | at most 100 ids and 12 months per request |
+| `include=metrics` on `GET /{store}/apps`, `GET /{store}/apps/{id}`, `POST /{store}/apps/query`, `POST /{store}/apps/similar` | app: each app in the response, on top of the call | 1 credit | |
+| every other operation | call | its own price | |
+
+So estimates for three apps cost 3 credits, and a search returning 20 apps with
+`include=metrics` costs the call's price plus 20. A request over 100 ids or 12 months
+answers `422` and costs nothing. `include=metrics` adds the computed figures
+(`downloads*`, `revenue*`, `top_countries_*`) on top of `fields`.
+
+[/pricing.json](https://api.appstorespy.com/v1/pricing.json) is the source of truth: each
+operation's `unit` (`call` or `app`), its price by plan, and under `groups` the per-app
+price of a group such as `include=metrics`. The contract carries the same on each
+operation as `x-cost-credits` and `x-cost-unit`. The `X-Cost` response header says what a
+call was charged.
+
+```bash
+curl -s -H 'API-KEY: YOUR_KEY' \
+  'https://api.appstorespy.com/v1/play/estimates?id=com.twitter.android,com.whatsapp'
+# X-Cost: 2
+```
+
 ## The one thing that catches people out
 
 `fields` exists on two surfaces and they do not accept the same names.
@@ -192,7 +220,7 @@ API key and cost the same credits as the endpoint each one wraps. See
 ## What is here
 
 - [`examples/`](examples) — a curl walkthrough, a Python quickstart, an MCP client config
-- [`postman/`](postman) — a collection covering all 38 operations, generated from the live contract
+- [`postman/`](postman) — a collection covering all 39 operations, each with its price and unit, generated from the live contract
 - [`spectral/`](spectral) — the ruleset the contract is linted against
 - [`tools/`](tools) — regenerates the collection from the live contract: `python tools/generate_postman.py`
 
