@@ -69,7 +69,7 @@
                 }
               ]
             },
-            "description": "Per-country totals over all App Store developers: developer count, published apps, and sums of monthly downloads/revenue estimates. The category_type split assigns each developer's totals to their dominant category type. Sorted by downloads descending."
+            "description": "Per-country totals over all App Store developers: developer count, published apps, and sums of monthly downloads/revenue estimates. The category_type split assigns each developer's totals to their dominant category type. Sorted by downloads descending.\n\nCost: 1 credit per call"
           },
           "response": []
         },
@@ -124,6 +124,12 @@
                   "disabled": true
                 },
                 {
+                  "key": "include",
+                  "value": "",
+                  "description": "Field groups to add to the response, separated by comma(,). `metrics` adds our computed figures (`downloads*`, `revenue*`, `top_countries_*`) on top of `fields`; once per-app pricing applies (see /pricing.json) it costs its price per app in the response, on top of the call.",
+                  "disabled": true
+                },
+                {
                   "key": "limit",
                   "value": "",
                   "description": "Count per page",
@@ -137,7 +143,7 @@
                 }
               ]
             },
-            "description": "Free-text search across App Store listings, returning a ranked list of matching apps. To filter on structured criteria such as revenue, downloads or category, use `POST /ios/apps/query`."
+            "description": "Free-text search across App Store listings, returning a ranked list of matching apps. To filter on structured criteria such as revenue, downloads or category, use `POST /ios/apps/query`.\n\nCost: 1 credit per call"
           },
           "response": []
         },
@@ -165,9 +171,16 @@
                 "apps",
                 "query"
               ],
-              "query": []
+              "query": [
+                {
+                  "key": "include",
+                  "value": "",
+                  "description": "Field groups to add to the response, separated by comma(,). `metrics` adds our computed figures (`downloads*`, `revenue*`, `top_countries_*`) on top of `fields`; once per-app pricing applies (see /pricing.json) it costs its price per app in the response, on top of the call.",
+                  "disabled": true
+                }
+              ]
             },
-            "description": "|**Fields**||||\n|---|---|---|---|\n|**Name**         |**Type**    |**Sort**|**Description**|\n|name             |string      |-   |Name|\n|bundle           |string      |-   |Bundle|\n|description_full |string      |-   |Full Description|\n|published        |boolean     |-   |Published|\n|listing_visible  |boolean     |-   |Published in request country|\n|category         |string      |-   |Сategory|\n|category_type    |string      |-   |Type|\n|revenue_month    |integer     |+   |Monthly Revenue|\n|revenue_lifetime |integer     |-   |Lifetime Revenue|\n|downloads_month  |integer     |+   |Monthly Downloads|\n|downloads_lifetime|integer    |-   |Lifetime Downloads|\n|downloads_12m    |integer     |+   |Downloads in the 12 calendar months ending last month; null when there is no data|\n|downloads_ytd    |integer     |+   |Downloads from January through last month; null when there is no data|\n|downloads_prev_year|integer   |+   |Downloads in the last calendar year; null when there is no data|\n|downloads_12m_months|integer  |-   |Months of estimates downloads_12m sums; null when there is no data|\n|downloads_ytd_months|integer  |-   |Months of estimates downloads_ytd sums; null when there is no data|\n|downloads_prev_year_months|integer|-|Months of estimates downloads_prev_year sums; null when there is no data|\n|yearly_recalculated|datetime ISO8601|-|When the yearly values were last recomputed; null when there is no data|\n|update_date      |date ISO8601|+   |Last Updated|\n|release_date     |date ISO8601|+   |Release date|\n|developer_name   |string      |-   |Developer name|\n|description_short|string      |-   |Short description|\n|whatsnew         |string      |-   |Whatsnew|\n|icon             |string      |-   |Image|\n|video            |string      |-   |Trailer|\n|screenshots      |[]string    |-   |Screenshots|\n|screenshots_duo_inner|[]string|-   |iPhone Duo inner display screenshots|\n|screenshots_duo_outer|[]string|-   |iPhone Duo outer display screenshots|\n|removal_date     |date ISO8601|+   |Removal date|\n|version          |string      |-   |Version|\n|size             |float       |-   |Size|\n|rating_count     |integer     |+   |Ratings|\n|rating_value     |float       |+   |Rating in request country|\n|review_count     |integer     |+   |Reviews|\n|rating_avg       |float       |+   |Rating|\n|iap              |boolean     |-   |Inapp|\n|copyright        |string      |-   |Copyright|\n|seller           |string      |-   |Seller|\n|chart_info       |object      |+   |App's chart info: category, collection, country, position for today|\n\n\n|**Filters**|||\n|---|---|---|\n|**Name**|**Type**|**Description**|\n|name|string|Name|\n|published|boolean|true for apps on the store, false for removed apps; omitted or null, all apps today. From 2027-02-08 an omitted published means true (null still means all apps, and a filter with removal_date and no published still matches removed apps): pass true for apps on the store|\n|category_type|string|APP or GAME|\n|revenue_month|ValueRange|{\"gte\": 100, \"lte\": 500} (In this field you need write values in thousands: 100 = 100000, 500 = 500000)|\n|downloads_month|ValueRange|{\"gte\": 100, \"lte\": 500} (In this field you need write values in thousands: 100 = 100000, 500 = 500000)|\n|update_date|DateRange|{\"gte\": \"2021-01-01\", \"lte\": \"2022-01-01\"}|\n|release_date|DateRange|{\"gte\": \"2021-01-01\", \"lte\": \"2022-01-01\"}|\n|rating_count|ValueRange|{\"gte\": 1000, \"lte\": 5000}|\n|developer|string|Developer name|\n|developer_id|string|Developer id|\n|active_countries|[]string|[\"US\", \"DE\", \"FR\"] - List of countries where app is available (At least one country)|\n|category|string|App Store category: \"TRAVEL\", \"EDUCATION\", \"GAMES_STRATEGY\", \"LIFESTYLE\" etc|\n|review_count|ValueRange|{\"gte\": 1000, \"lte\": 5000}|\n|rating_avg|ValueRange|{\"gte\": 3.5, \"lte\": 5.0}|\n|with_ads|boolean|With Ads|\n|advertised|boolean|Advertised|\n|downloads_12m|ValueRange|{\"gte\": 1000000} - Downloads in the 12 calendar months ending last month, as a number of downloads (not thousands)|\n|downloads_ytd|ValueRange|{\"gte\": 1000000} - Downloads from January through last month, as a number of downloads (not thousands)|\n|downloads_prev_year|ValueRange|{\"gte\": 1000000} - Downloads in the last calendar year, as a number of downloads (not thousands)|\n\nThe App Store holds no yearly installs: a filter or sort naming installs_12m, installs_ytd or installs_prev_year answers 422.",
+            "description": "|**Fields**||||\n|---|---|---|---|\n|**Name**         |**Type**    |**Sort**|**Description**|\n|name             |string      |-   |Name|\n|bundle           |string      |-   |Bundle|\n|description_full |string      |-   |Full Description|\n|published        |boolean     |-   |Published|\n|listing_visible  |boolean     |-   |Published in request country|\n|category         |string      |-   |Сategory|\n|category_type    |string      |-   |Type|\n|revenue_month    |integer     |+   |Monthly Revenue|\n|revenue_lifetime |integer     |-   |Lifetime Revenue|\n|downloads_month  |integer     |+   |Monthly Downloads|\n|downloads_lifetime|integer    |-   |Lifetime Downloads|\n|downloads_12m    |integer     |+   |Downloads in the 12 calendar months ending last month; null when there is no data|\n|downloads_ytd    |integer     |+   |Downloads from January through last month; null when there is no data|\n|downloads_prev_year|integer   |+   |Downloads in the last calendar year; null when there is no data|\n|downloads_12m_months|integer  |-   |Months of estimates downloads_12m sums; null when there is no data|\n|downloads_ytd_months|integer  |-   |Months of estimates downloads_ytd sums; null when there is no data|\n|downloads_prev_year_months|integer|-|Months of estimates downloads_prev_year sums; null when there is no data|\n|yearly_recalculated|datetime ISO8601|-|When the yearly values were last recomputed; null when there is no data|\n|update_date      |date ISO8601|+   |Last Updated|\n|release_date     |date ISO8601|+   |Release date|\n|developer_name   |string      |-   |Developer name|\n|description_short|string      |-   |Short description|\n|whatsnew         |string      |-   |Whatsnew|\n|icon             |string      |-   |Image|\n|video            |string      |-   |Trailer|\n|screenshots      |[]string    |-   |Screenshots|\n|screenshots_duo_inner|[]string|-   |iPhone Duo inner display screenshots|\n|screenshots_duo_outer|[]string|-   |iPhone Duo outer display screenshots|\n|removal_date     |date ISO8601|+   |Removal date|\n|version          |string      |-   |Version|\n|size             |float       |-   |Size|\n|rating_count     |integer     |+   |Ratings|\n|rating_value     |float       |+   |Rating in request country|\n|review_count     |integer     |+   |Reviews|\n|rating_avg       |float       |+   |Rating|\n|iap              |boolean     |-   |Inapp|\n|copyright        |string      |-   |Copyright|\n|seller           |string      |-   |Seller|\n|chart_info       |object      |+   |App's chart info: category, collection, country, position for today|\n\n\n|**Filters**|||\n|---|---|---|\n|**Name**|**Type**|**Description**|\n|name|string|Name|\n|published|boolean|true for apps on the store, false for removed apps; omitted or null, all apps today. From 2027-02-08 an omitted published means true (null still means all apps, and a filter with removal_date and no published still matches removed apps): pass true for apps on the store|\n|category_type|string|APP or GAME|\n|revenue_month|ValueRange|{\"gte\": 100, \"lte\": 500} (In this field you need write values in thousands: 100 = 100000, 500 = 500000)|\n|downloads_month|ValueRange|{\"gte\": 100, \"lte\": 500} (In this field you need write values in thousands: 100 = 100000, 500 = 500000)|\n|update_date|DateRange|{\"gte\": \"2021-01-01\", \"lte\": \"2022-01-01\"}|\n|release_date|DateRange|{\"gte\": \"2021-01-01\", \"lte\": \"2022-01-01\"}|\n|rating_count|ValueRange|{\"gte\": 1000, \"lte\": 5000}|\n|developer|string|Developer name|\n|developer_id|string|Developer id|\n|active_countries|[]string|[\"US\", \"DE\", \"FR\"] - List of countries where app is available (At least one country)|\n|category|string|App Store category: \"TRAVEL\", \"EDUCATION\", \"GAMES_STRATEGY\", \"LIFESTYLE\" etc|\n|review_count|ValueRange|{\"gte\": 1000, \"lte\": 5000}|\n|rating_avg|ValueRange|{\"gte\": 3.5, \"lte\": 5.0}|\n|with_ads|boolean|With Ads|\n|advertised|boolean|Advertised|\n|downloads_12m|ValueRange|{\"gte\": 1000000} - Downloads in the 12 calendar months ending last month, as a number of downloads (not thousands)|\n|downloads_ytd|ValueRange|{\"gte\": 1000000} - Downloads from January through last month, as a number of downloads (not thousands)|\n|downloads_prev_year|ValueRange|{\"gte\": 1000000} - Downloads in the last calendar year, as a number of downloads (not thousands)|\n\nThe App Store holds no yearly installs: a filter or sort naming installs_12m, installs_ytd or installs_prev_year answers 422.\n\nCost: 1 credit per call",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"filter\": {}\n}",
@@ -204,9 +217,16 @@
                 "apps",
                 "similar"
               ],
-              "query": []
+              "query": [
+                {
+                  "key": "include",
+                  "value": "",
+                  "description": "Field groups to add to the response, separated by comma(,). `metrics` adds our computed figures (`downloads*`, `revenue*`, `top_countries_*`) on top of `fields`; once per-app pricing applies (see /pricing.json) it costs its price per app in the response, on top of the call.",
+                  "disabled": true
+                }
+              ]
             },
-            "description": "Returns the apps App Store lists as similar to the given app. Set `link` to the reverse direction to get the apps that list the given app as similar to them instead.",
+            "description": "Returns the apps App Store lists as similar to the given app. Set `link` to the reverse direction to get the apps that list the given app as similar to them instead.\n\nCost: 1 credit per call",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"filter\": {}\n}",
@@ -245,7 +265,7 @@
               ],
               "query": []
             },
-            "description": "Returns aggregate totals for the set of App Store apps matching a structured filter, without returning the apps themselves. Takes the same filter body as `POST /ios/apps/query`.",
+            "description": "Returns aggregate totals for the set of App Store apps matching a structured filter, without returning the apps themselves. Takes the same filter body as `POST /ios/apps/query`.\n\nCost: 3 credits per call",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"filter\": {}\n}",
@@ -296,6 +316,12 @@
                   "value": "",
                   "description": "Language of meta data. By default: store default language.",
                   "disabled": true
+                },
+                {
+                  "key": "include",
+                  "value": "",
+                  "description": "Field groups to add to the response, separated by comma(,). `metrics` adds our computed figures (`downloads*`, `revenue*`, `top_countries_*`) on top of `fields`; once per-app pricing applies (see /pricing.json) it costs its price per app in the response, on top of the call.",
+                  "disabled": true
                 }
               ],
               "variable": [
@@ -306,7 +332,7 @@
                 }
               ]
             },
-            "description": "Returns the full App Store listing for a single app, looked up by its numeric App Store id. Use `country` to select the storefront and `language` for the metadata language; `fields` limits the response to the columns you need."
+            "description": "Returns the full App Store listing for a single app, looked up by its numeric App Store id. Use `country` to select the storefront and `language` for the metadata language; `fields` limits the response to the columns you need.\n\nCost: 1 credit per call"
           },
           "response": []
         },
@@ -353,7 +379,7 @@
                 }
               ]
             },
-            "description": "Queues a fresh crawl of one App Store app for the given storefront and language. Returns 200 once the job is accepted; the updated data appears on the app endpoints after the crawl completes."
+            "description": "Queues a fresh crawl of one App Store app for the given storefront and language. Returns 200 once the job is accepted; the updated data appears on the app endpoints after the crawl completes.\n\nCost: 1 credit per call"
           },
           "response": []
         },
@@ -412,7 +438,7 @@
                 }
               ]
             },
-            "description": "Returns user reviews for a single App Store app. Reviews are storefront-specific, so `country` changes which set is returned."
+            "description": "Returns user reviews for a single App Store app. Reviews are storefront-specific, so `country` changes which set is returned.\n\nCost: 1 credit per call"
           },
           "response": []
         },
@@ -468,7 +494,7 @@
                 }
               ]
             },
-            "description": "Free-text search across App Store developers using a `field:value` query such as `hq_country:US`. To filter on structured criteria, use `POST /ios/developers/query`."
+            "description": "Free-text search across App Store developers using a `field:value` query such as `hq_country:US`. To filter on structured criteria, use `POST /ios/developers/query`.\n\nCost: 1 credit per call"
           },
           "response": []
         },
@@ -498,7 +524,7 @@
               ],
               "query": []
             },
-            "description": "Searches App Store developers by a structured JSON filter, with paging and sorting. `GET /ios/developers` covers the free-text equivalent.",
+            "description": "Searches App Store developers by a structured JSON filter, with paging and sorting. `GET /ios/developers` covers the free-text equivalent.\n\nCost: 3 credits per call",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"filter\": {}\n}",
@@ -547,7 +573,7 @@
                 }
               ]
             },
-            "description": "Returns the App Store developer record for a single developer id, including the developer's publisher identifiers and headquarters country."
+            "description": "Returns the App Store developer record for a single developer id, including the developer's publisher identifiers and headquarters country.\n\nCost: 2 credits per call"
           },
           "response": []
         },
@@ -582,7 +608,7 @@
                 {
                   "key": "end",
                   "value": "",
-                  "description": "Start date. Format YYYY-MM-DD",
+                  "description": "End date. Format YYYY-MM-DD",
                   "disabled": true
                 },
                 {
@@ -600,7 +626,7 @@
                 }
               ]
             },
-            "description": "Get Google Play apps estimates"
+            "description": "Get the developer's apps estimates, one row per month from `start`'s month to `end`'s.\n\nOnce per-app pricing applies (see /pricing.json), a range longer than 12 months answers 422, which costs nothing; read a longer history in yearly requests.\n\nCost: 1 credit per call"
           },
           "response": []
         },
@@ -639,12 +665,12 @@
                 {
                   "key": "end",
                   "value": "",
-                  "description": "Start date. Format YYYY-MM-DD",
+                  "description": "End date. Format YYYY-MM-DD",
                   "disabled": true
                 }
               ]
             },
-            "description": "Get App Store apps estimates"
+            "description": "Get App Store apps estimates: one row per app and month from `start`'s month to `end`'s.\n\nPriced per app once per-app pricing applies (see /pricing.json): each distinct id costs the per-app price, at most 100 ids and 12 months per request; more answers 422, which costs nothing.\n\nCost: 1 credit per app"
           },
           "response": []
         },
@@ -670,7 +696,7 @@
               ],
               "query": []
             },
-            "description": "This query returns the list of App Store storefronts available as a `country` parameter."
+            "description": "This query returns the list of App Store storefronts available as a `country` parameter.\n\nCost: 0 credits per call"
           },
           "response": []
         },
@@ -696,7 +722,7 @@
               ],
               "query": []
             },
-            "description": "This query returns the list of metadata languages available as a `language` parameter."
+            "description": "This query returns the list of metadata languages available as a `language` parameter.\n\nCost: 0 credits per call"
           },
           "response": []
         },
@@ -788,7 +814,7 @@
                 }
               ]
             },
-            "description": "Returns App Store chart positions over a date range, filtered by storefront, category, collection and platform. One row per app per chart per day."
+            "description": "Returns App Store chart positions over a date range, filtered by storefront, category, collection and platform. One row per app per chart per day.\n\nCost: 5 credits per call"
           },
           "response": []
         }
@@ -837,7 +863,7 @@
                 }
               ]
             },
-            "description": "Returns the LiveOps events (sales, tournaments, updates, new content) Google Play shows for one app in one country. Responds 202 while a fresh crawl is in progress."
+            "description": "Returns the LiveOps events (sales, tournaments, updates, new content) Google Play shows for one app in one country. Responds 202 while a fresh crawl is in progress.\n\nCost: 5 credits per call"
           },
           "response": []
         }
@@ -875,7 +901,7 @@
                 }
               ]
             },
-            "description": "Per-country totals over all Google Play developers: developer count, published apps, and sums of monthly downloads/revenue estimates. The category_type split assigns each developer's totals to their dominant category type. Sorted by downloads descending."
+            "description": "Per-country totals over all Google Play developers: developer count, published apps, and sums of monthly downloads/revenue estimates. The category_type split assigns each developer's totals to their dominant category type. Sorted by downloads descending.\n\nCost: 1 credit per call"
           },
           "response": []
         },
@@ -936,6 +962,12 @@
                   "disabled": true
                 },
                 {
+                  "key": "include",
+                  "value": "",
+                  "description": "Field groups to add to the response, separated by comma(,). `metrics` adds our computed figures (`downloads*`, `revenue*`, `top_countries_*`) on top of `fields`; once per-app pricing applies (see /pricing.json) it costs its price per app in the response, on top of the call.",
+                  "disabled": true
+                },
+                {
                   "key": "limit",
                   "value": "",
                   "description": "Count per page",
@@ -949,7 +981,7 @@
                 }
               ]
             },
-            "description": "Free-text search across Google Play listings, returning a ranked list of matching apps. To filter on structured criteria such as revenue, installs or category, use `POST /play/apps/query`."
+            "description": "Free-text search across AppstoreSpy's database of Google Play listings, returning a ranked list of matching apps. To filter on structured criteria such as revenue, installs or category, use `POST /play/apps/query`. For the results Google Play itself shows for a query, in the store's order, use `GET /play/search`.\n\nCost: 1 credit per call"
           },
           "response": []
         },
@@ -977,9 +1009,16 @@
                 "apps",
                 "query"
               ],
-              "query": []
+              "query": [
+                {
+                  "key": "include",
+                  "value": "",
+                  "description": "Field groups to add to the response, separated by comma(,). `metrics` adds our computed figures (`downloads*`, `revenue*`, `top_countries_*`) on top of `fields`; once per-app pricing applies (see /pricing.json) it costs its price per app in the response, on top of the call.",
+                  "disabled": true
+                }
+              ]
             },
-            "description": "|**Fields**||||\n|---|---|---|---|\n|**Name**         |**Type**    |**Sort**|**Description**|\n|name             |string      |-   |Name|\n|bundle           |string      |-   |Bundle|\n|description_full |string      |-   |Description|\n|published        |boolean     |-   |Published|\n|listing_visible  |boolean     |-   |Published in request country|\n|category         |string      |-   |Category|\n|category_type    |string      |-   |Type|\n|revenue_month    |integer     |+   |Monthly Revenue|\n|revenue_lifetime |integer     |-   |Lifetime Revenue|\n|downloads_month  |integer     |+   |Monthly Downloads|\n|downloads_lifetime|integer    |-   |Lifetime Downloads|\n|downloads_12m    |integer     |+   |Downloads in the 12 calendar months ending last month; null when there is no data|\n|downloads_ytd    |integer     |+   |Downloads from January through last month; null when there is no data|\n|downloads_prev_year|integer   |+   |Downloads in the last calendar year; null when there is no data|\n|downloads_12m_months|integer  |-   |Months of estimates downloads_12m sums; null when there is no data|\n|downloads_ytd_months|integer  |-   |Months of estimates downloads_ytd sums; null when there is no data|\n|downloads_prev_year_months|integer|-|Months of estimates downloads_prev_year sums; null when there is no data|\n|installs_12m     |integer     |+   |Installs in the 365 days ending today; null when there is no data|\n|installs_ytd     |integer     |+   |Installs from January 1 to today; null when there is no data|\n|installs_prev_year|integer    |+   |Installs from December 31 to December 31 of last year; null when there is no data|\n|yearly_recalculated|datetime ISO8601|-|When the yearly values were last recomputed; null when there is no data|\n|update_date      |date ISO8601|+   |Last Updated|\n|release_date     |date ISO8601|+   |Release date|\n|developer_name   |string      |-   |Developer name|\n|description_short|string      |-   |Short description|\n|whatsnew         |string      |-   |Whatsnew|\n|icon             |string      |-   |Image|\n|video            |string      |-   |Trailer|\n|screenshots      |[]string    |-   |Screenshots|\n|feature_graphic  |string      |-   |Feature graphic|\n|removal_date     |date ISO8601|+   |Removal date|\n|version          |string      |-   |Version|\n|size             |float       |-   |Size|\n|downloads_daily  |integer     |+   |Daily Installs|\n|downloads_exact  |integer     |+   |Total Installs|\n|downloads_mark   |integer     |+   |Installs|\n|rating_count     |integer     |+   |Ratings|\n|rating_value     |float       |+   |Rating in request country|\n|review_count     |integer     |+   |Reviews|\n|rating_avg       |float       |+   |Rating|\n|iap              |boolean     |-   |Inapp|\n|editorial        |boolean     |-   |Editor's choise|\n|hosts            |[]string    |-   |Hosts|\n|chart_info       |object      |+   |App's chart info: category, collection, country, position for today|\n\n\n|**Filters**|||\n|---|---|---|\n|**Name**|**Type**|**Description**|\n|name|string|Name|\n|published|boolean|true for apps on the store, false for removed apps; omitted or null, all apps today. From 2027-02-08 an omitted published means true (null still means all apps, and a filter with removal_date and no published still matches removed apps): pass true for apps on the store|\n|category_type|string|APP or GAME|\n|revenue_month|ValueRange|{\"gte\": 100, \"lte\": 500} (In this field you need write values in thousands: 100 = 100000, 500 = 500000)|\n|downloads_month|ValueRange|{\"gte\": 100, \"lte\": 500} (In this field you need write values in thousands: 100 = 100000, 500 = 500000)|\n|update_date|DateRange|{\"gte\": \"2021-01-01\", \"lte\": \"2022-01-01\"}|\n|release_date|DateRange|{\"gte\": \"2021-01-01\", \"lte\": \"2022-01-01\"}|\n|rating_count|ValueRange|{\"gte\": 1000, \"lte\": 5000}|\n|developer|string|Developer name|\n|developer_id|string|Developer id|\n|editorial|boolean|Editor's choise|\n|iap|boolean|Inapp|\n|active_countries|[]string|[\"US\", \"DE\", \"FR\"] - List of countries where app is available (At least one country)|\n|category|string|Google Play category: \"GAME_ARCADE\", \"SOCIAL\", \"ART_AND_DESIGN\", \"LIFESTYLE\" etc|\n|downloads_mark|integer|100, 500, 1000, 5000, 10000 etc|\n|downloads_daily|ValueRange|{\"gte\": 1000, \"lte\": 5000}|\n|downloads_exact|ValueRange|{\"gte\": 1000, \"lte\": 5000}|\n|review_count|ValueRange|{\"gte\": 1000, \"lte\": 5000}|\n|similar_apps|string|\"com.twitter.android\" - Twitter similar apps|\n|reverse_similar_apps|string|\"com.twitter.android\" - Apps with Twitter in similar's list|\n|rating_avg|ValueRange|{\"gte\": 3.5, \"lte\": 5.0}|\n|hosts|string||\n|with_ads|boolean|With Ads|\n|advertised|boolean|Advertised|\n|downloads_12m|ValueRange|{\"gte\": 1000000} - Downloads in the 12 calendar months ending last month, as a number of downloads (not thousands)|\n|downloads_ytd|ValueRange|{\"gte\": 1000000} - Downloads from January through last month, as a number of downloads (not thousands)|\n|downloads_prev_year|ValueRange|{\"gte\": 1000000} - Downloads in the last calendar year, as a number of downloads (not thousands)|\n|installs_12m|ValueRange|{\"gte\": 5000, \"lte\": 9000} - Installs in the 365 days ending today, as a number of installs|\n|installs_ytd|ValueRange|{\"gte\": 5000, \"lte\": 9000} - Installs from January 1 to today, as a number of installs|\n|installs_prev_year|ValueRange|{\"gte\": 5000, \"lte\": 9000} - Installs from December 31 to December 31 of last year, as a number of installs|",
+            "description": "|**Fields**||||\n|---|---|---|---|\n|**Name**         |**Type**    |**Sort**|**Description**|\n|name             |string      |-   |Name|\n|bundle           |string      |-   |Bundle|\n|description_full |string      |-   |Description|\n|published        |boolean     |-   |Published|\n|listing_visible  |boolean     |-   |Published in request country|\n|category         |string      |-   |Category|\n|category_type    |string      |-   |Type|\n|revenue_month    |integer     |+   |Monthly Revenue|\n|revenue_lifetime |integer     |-   |Lifetime Revenue|\n|downloads_month  |integer     |+   |Monthly Downloads|\n|downloads_lifetime|integer    |-   |Lifetime Downloads|\n|downloads_12m    |integer     |+   |Downloads in the 12 calendar months ending last month; null when there is no data|\n|downloads_ytd    |integer     |+   |Downloads from January through last month; null when there is no data|\n|downloads_prev_year|integer   |+   |Downloads in the last calendar year; null when there is no data|\n|downloads_12m_months|integer  |-   |Months of estimates downloads_12m sums; null when there is no data|\n|downloads_ytd_months|integer  |-   |Months of estimates downloads_ytd sums; null when there is no data|\n|downloads_prev_year_months|integer|-|Months of estimates downloads_prev_year sums; null when there is no data|\n|installs_12m     |integer     |+   |Installs in the 365 days ending today; null when there is no data|\n|installs_ytd     |integer     |+   |Installs from January 1 to today; null when there is no data|\n|installs_prev_year|integer    |+   |Installs from December 31 to December 31 of last year; null when there is no data|\n|yearly_recalculated|datetime ISO8601|-|When the yearly values were last recomputed; null when there is no data|\n|update_date      |date ISO8601|+   |Last Updated|\n|release_date     |date ISO8601|+   |Release date|\n|developer_name   |string      |-   |Developer name|\n|description_short|string      |-   |Short description|\n|whatsnew         |string      |-   |Whatsnew|\n|icon             |string      |-   |Image|\n|video            |string      |-   |Trailer|\n|screenshots      |[]string    |-   |Screenshots|\n|feature_graphic  |string      |-   |Feature graphic|\n|removal_date     |date ISO8601|+   |Removal date|\n|version          |string      |-   |Version|\n|size             |float       |-   |Size|\n|downloads_daily  |integer     |+   |Daily Installs|\n|downloads_exact  |integer     |+   |Total Installs|\n|downloads_mark   |integer     |+   |Installs|\n|rating_count     |integer     |+   |Ratings|\n|rating_value     |float       |+   |Rating in request country|\n|review_count     |integer     |+   |Reviews|\n|rating_avg       |float       |+   |Rating|\n|iap              |boolean     |-   |Inapp|\n|editorial        |boolean     |-   |Editor's choise|\n|hosts            |[]string    |-   |Hosts|\n|chart_info       |object      |+   |App's chart info: category, collection, country, position for today|\n\n\n|**Filters**|||\n|---|---|---|\n|**Name**|**Type**|**Description**|\n|name|string|Name|\n|published|boolean|true for apps on the store, false for removed apps; omitted or null, all apps today. From 2027-02-08 an omitted published means true (null still means all apps, and a filter with removal_date and no published still matches removed apps): pass true for apps on the store|\n|category_type|string|APP or GAME|\n|revenue_month|ValueRange|{\"gte\": 100, \"lte\": 500} (In this field you need write values in thousands: 100 = 100000, 500 = 500000)|\n|downloads_month|ValueRange|{\"gte\": 100, \"lte\": 500} (In this field you need write values in thousands: 100 = 100000, 500 = 500000)|\n|update_date|DateRange|{\"gte\": \"2021-01-01\", \"lte\": \"2022-01-01\"}|\n|release_date|DateRange|{\"gte\": \"2021-01-01\", \"lte\": \"2022-01-01\"}|\n|rating_count|ValueRange|{\"gte\": 1000, \"lte\": 5000}|\n|developer|string|Developer name|\n|developer_id|string|Developer id|\n|editorial|boolean|Editor's choise|\n|iap|boolean|Inapp|\n|active_countries|[]string|[\"US\", \"DE\", \"FR\"] - List of countries where app is available (At least one country)|\n|category|string|Google Play category: \"GAME_ARCADE\", \"SOCIAL\", \"ART_AND_DESIGN\", \"LIFESTYLE\" etc|\n|downloads_mark|integer|100, 500, 1000, 5000, 10000 etc|\n|downloads_daily|ValueRange|{\"gte\": 1000, \"lte\": 5000}|\n|downloads_exact|ValueRange|{\"gte\": 1000, \"lte\": 5000}|\n|review_count|ValueRange|{\"gte\": 1000, \"lte\": 5000}|\n|similar_apps|string|\"com.twitter.android\" - Twitter similar apps|\n|reverse_similar_apps|string|\"com.twitter.android\" - Apps with Twitter in similar's list|\n|rating_avg|ValueRange|{\"gte\": 3.5, \"lte\": 5.0}|\n|hosts|string||\n|with_ads|boolean|With Ads|\n|advertised|boolean|Advertised|\n|downloads_12m|ValueRange|{\"gte\": 1000000} - Downloads in the 12 calendar months ending last month, as a number of downloads (not thousands)|\n|downloads_ytd|ValueRange|{\"gte\": 1000000} - Downloads from January through last month, as a number of downloads (not thousands)|\n|downloads_prev_year|ValueRange|{\"gte\": 1000000} - Downloads in the last calendar year, as a number of downloads (not thousands)|\n|installs_12m|ValueRange|{\"gte\": 5000, \"lte\": 9000} - Installs in the 365 days ending today, as a number of installs|\n|installs_ytd|ValueRange|{\"gte\": 5000, \"lte\": 9000} - Installs from January 1 to today, as a number of installs|\n|installs_prev_year|ValueRange|{\"gte\": 5000, \"lte\": 9000} - Installs from December 31 to December 31 of last year, as a number of installs|\n\nCost: 1 credit per call",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"filter\": {}\n}",
@@ -1016,9 +1055,16 @@
                 "apps",
                 "similar"
               ],
-              "query": []
+              "query": [
+                {
+                  "key": "include",
+                  "value": "",
+                  "description": "Field groups to add to the response, separated by comma(,). `metrics` adds our computed figures (`downloads*`, `revenue*`, `top_countries_*`) on top of `fields`; once per-app pricing applies (see /pricing.json) it costs its price per app in the response, on top of the call.",
+                  "disabled": true
+                }
+              ]
             },
-            "description": "Returns the apps Google Play lists as similar to the given app. Set `link` to the reverse direction to get the apps that list the given app as similar to them instead.",
+            "description": "Returns the apps Google Play lists as similar to the given app. Set `link` to the reverse direction to get the apps that list the given app as similar to them instead.\n\nCost: 1 credit per call",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"filter\": {}\n}",
@@ -1057,7 +1103,7 @@
               ],
               "query": []
             },
-            "description": "Returns aggregate totals for the set of Google Play apps matching a structured filter, without returning the apps themselves. Takes the same filter body as `POST /play/apps/query`.",
+            "description": "Returns aggregate totals for the set of Google Play apps matching a structured filter, without returning the apps themselves. Takes the same filter body as `POST /play/apps/query`.\n\nCost: 3 credits per call",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"filter\": {}\n}",
@@ -1108,6 +1154,12 @@
                   "value": "",
                   "description": "Language of meta data. By default: store default language.",
                   "disabled": true
+                },
+                {
+                  "key": "include",
+                  "value": "",
+                  "description": "Field groups to add to the response, separated by comma(,). `metrics` adds our computed figures (`downloads*`, `revenue*`, `top_countries_*`) on top of `fields`; once per-app pricing applies (see /pricing.json) it costs its price per app in the response, on top of the call.",
+                  "disabled": true
                 }
               ],
               "variable": [
@@ -1118,7 +1170,7 @@
                 }
               ]
             },
-            "description": "Returns the full Google Play listing for a single app, looked up by its bundle id. Use `country` to select the storefront and `language` for the metadata language; `fields` limits the response to the columns you need. Values are AppStoreSpy's latest crawl: `country_crawled` says when the selected country was read."
+            "description": "Returns the full Google Play listing for a single app, looked up by its bundle id. Use `country` to select the storefront and `language` for the metadata language; `fields` limits the response to the columns you need. Values are AppStoreSpy's latest crawl: `country_crawled` says when the selected country was read.\n\nCost: 1 credit per call"
           },
           "response": []
         },
@@ -1171,7 +1223,7 @@
                 }
               ]
             },
-            "description": "Get Google Play apps daily installs.\n\n`ipd` is derived from the cumulative install total: each increase is spread evenly across the elapsed days since the total last changed, so collection gaps and lagging reports are amortised rather than reported as a single-day spike. Values are raw and never negative.\n\nBy default these are unsmoothed figures. AppstoreSpy's Daily Installs chart additionally applies a moving average for readability. Pass `smooth=true` to get that series: a centered, triangular-weighted 9-day moving average of `ipd` (weights 1,2,3,4,5,4,3,2,1; days without data are skipped and the weights renormalised). Neighbouring days outside `start`/`end` are included in the window, so the first and last days are smoothed the same way as the rest.\n\nRate limited per API key to 60/minute, counted once per call whatever the number of ids; above it the call answers 429, which costs no credits."
+            "description": "Get Google Play apps daily installs.\n\n`ipd` is derived from the cumulative install total: each increase is spread evenly across the elapsed days since the total last changed, so collection gaps and lagging reports are amortised rather than reported as a single-day spike. Values are raw and never negative.\n\nBy default these are unsmoothed figures. AppstoreSpy's Daily Installs chart additionally applies a moving average for readability. Pass `smooth=true` to get that series: a centered, triangular-weighted 9-day moving average of `ipd` (weights 1,2,3,4,5,4,3,2,1; days without data are skipped and the weights renormalised). Neighbouring days outside `start`/`end` are included in the window, so the first and last days are smoothed the same way as the rest.\n\nRate limited per API key to 60/minute, counted once per call whatever the number of ids; above it the call answers 429, which costs no credits.\n\nOnce per-app pricing applies (see /pricing.json), a range longer than 12 months answers 422, which costs nothing; read a longer history in yearly requests.\n\nCost: 3 credits per call"
           },
           "response": []
         },
@@ -1230,7 +1282,7 @@
                 }
               ]
             },
-            "description": "Returns the store listing of one app for a country and language exactly as Google Play serves it: title, short and full description, what's new, icon, feature graphic, trailer and screenshots. Any language Google Play Console accepts can be requested. The listing is crawled on demand and kept; `freshness` sets how old a kept listing may be before it is crawled again. A call waits for a running crawl for up to about 30 seconds and answers 202 with the crawl state if it is still running; repeat the same request to get the listing. Pass `wait=false` to get the 202 immediately. Repeated requests for the same listing share one crawl. `translated` tells whether Google Play machine-translated the texts instead of showing a translation the developer supplied. The call that queues a crawl costs the crawl price, even when it answers 202; a call served from a kept listing, including a kept not-found, costs the read price; a 202 to a call that found the crawl already running costs nothing, and so do a 400, a 422, a 429 and any 5xx, a failed crawl (502) included."
+            "description": "Returns the store listing of one app for a country and language exactly as Google Play serves it: title, short and full description, what's new, icon, feature graphic, trailer and screenshots. Any language Google Play Console accepts can be requested. The listing is crawled on demand and kept; `freshness` sets how old a kept listing may be before it is crawled again. A call waits for a running crawl for up to about 30 seconds and answers 202 with the crawl state if it is still running; repeat the same request to get the listing. Pass `wait=false` to get the 202 immediately. Repeated requests for the same listing share one crawl. `translated` tells whether Google Play machine-translated the texts instead of showing a translation the developer supplied. The call that queues a crawl costs the crawl price, even when it answers 202; a call served from a kept listing, including a kept not-found, costs the read price; a 202 to a call that found the crawl already running costs nothing, and so do a 400, a 422, a 429 and any 5xx, a failed crawl (502) included.\n\nCost: 3 credits per call"
           },
           "response": []
         },
@@ -1277,7 +1329,7 @@
                 }
               ]
             },
-            "description": "Queues a fresh crawl of one Google Play app for the given country and language. Returns 200 once the job is accepted; the updated data appears on the app endpoints after the crawl completes."
+            "description": "Queues a fresh crawl of one Google Play app for the given country and language. Returns 200 once the job is accepted; the updated data appears on the app endpoints after the crawl completes.\n\nCost: 1 credit per call"
           },
           "response": []
         },
@@ -1336,7 +1388,7 @@
                 }
               ]
             },
-            "description": "Returns user reviews for a single Google Play app. Reviews are country- and language-specific, so `country` and `language` change which set is returned."
+            "description": "Returns user reviews for a single Google Play app. Reviews are country- and language-specific, so `country` and `language` change which set is returned.\n\nCost: 1 credit per call"
           },
           "response": []
         },
@@ -1392,7 +1444,7 @@
                 }
               ]
             },
-            "description": "Free-text search across Google Play developers using a `field:value` query such as `hq_country:US`. To filter on structured criteria, use `POST /play/developers/query`."
+            "description": "Free-text search across Google Play developers using a `field:value` query such as `hq_country:US`. To filter on structured criteria, use `POST /play/developers/query`.\n\nCost: 1 credit per call"
           },
           "response": []
         },
@@ -1422,7 +1474,7 @@
               ],
               "query": []
             },
-            "description": "Searches Google Play developers by a structured JSON filter, with paging and sorting. `GET /play/developers` covers the free-text equivalent.",
+            "description": "Searches Google Play developers by a structured JSON filter, with paging and sorting. `GET /play/developers` covers the free-text equivalent.\n\nCost: 3 credits per call",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"filter\": {}\n}",
@@ -1471,7 +1523,7 @@
                 }
               ]
             },
-            "description": "Returns the Google Play developer record for a single developer id, including the developer's publisher identifiers and headquarters country."
+            "description": "Returns the Google Play developer record for a single developer id, including the developer's publisher identifiers and headquarters country.\n\nCost: 1 credit per call"
           },
           "response": []
         },
@@ -1506,7 +1558,7 @@
                 {
                   "key": "end",
                   "value": "",
-                  "description": "Start date. Format YYYY-MM-DD",
+                  "description": "End date. Format YYYY-MM-DD",
                   "disabled": true
                 },
                 {
@@ -1524,7 +1576,7 @@
                 }
               ]
             },
-            "description": "Get Google Play apps estimates"
+            "description": "Get the developer's apps estimates, one row per month from `start`'s month to `end`'s.\n\nOnce per-app pricing applies (see /pricing.json), a range longer than 12 months answers 422, which costs nothing; read a longer history in yearly requests.\n\nCost: 1 credit per call"
           },
           "response": []
         },
@@ -1563,12 +1615,12 @@
                 {
                   "key": "end",
                   "value": "",
-                  "description": "Start date. Format YYYY-MM-DD",
+                  "description": "End date. Format YYYY-MM-DD",
                   "disabled": true
                 }
               ]
             },
-            "description": "Get Google Play apps estimates"
+            "description": "Get Google Play apps estimates: one row per app and month from `start`'s month to `end`'s.\n\nPriced per app once per-app pricing applies (see /pricing.json): each distinct id costs the per-app price, at most 100 ids and 12 months per request; more answers 422, which costs nothing.\n\nCost: 1 credit per app"
           },
           "response": []
         },
@@ -1594,7 +1646,7 @@
               ],
               "query": []
             },
-            "description": "This query returns the list of Google Play app available countries."
+            "description": "This query returns the list of Google Play app available countries.\n\nCost: 0 credits per call"
           },
           "response": []
         },
@@ -1620,7 +1672,7 @@
               ],
               "query": []
             },
-            "description": "This query returns the list of Google Play app available languages."
+            "description": "This query returns the list of Google Play app available languages.\n\nCost: 0 credits per call"
           },
           "response": []
         },
@@ -1706,7 +1758,75 @@
                 }
               ]
             },
-            "description": "Returns Google Play chart positions over a date range, filtered by country, category and collection. One row per app per chart per day."
+            "description": "Returns Google Play chart positions over a date range, filtered by country, category and collection. One row per app per chart per day.\n\nCost: 5 credits per call"
+          },
+          "response": []
+        },
+        {
+          "name": "Search Google Play live: the store's own first result page for a query.",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/play/search?q=photo editor",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "play",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "photo editor",
+                  "description": "Word or phrase to search Google Play for, 1 to 100 characters after normalization.",
+                  "disabled": false
+                },
+                {
+                  "key": "country",
+                  "value": "",
+                  "description": "Country of the search (Google Play `gl`), case-insensitive. By default: US.",
+                  "disabled": true
+                },
+                {
+                  "key": "language",
+                  "value": "",
+                  "description": "Language of the search (Google Play `hl`), any Google Play Console locale except es_419 (400). By default: en_US.",
+                  "disabled": true
+                },
+                {
+                  "key": "freshness",
+                  "value": "",
+                  "description": "How old a kept result may be before it is crawled again; `live` keeps one for 5 minutes.",
+                  "disabled": true
+                },
+                {
+                  "key": "wait",
+                  "value": "",
+                  "description": "Wait for a running crawl, or answer 202 right away.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "description": "Return only the first `limit` results; `total` and positions are unchanged.",
+                  "disabled": true
+                },
+                {
+                  "key": "fields",
+                  "value": "",
+                  "description": "Result fields to return separated by comma(,): position, id, name, icon, developer, rating, branded, cluster. `position` and `id` are always returned.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Returns the apps Google Play shows on the first page of its search for a query, in the store's order, for a country and language: position, id and the fields of each search card (name, icon, developer, rating, whether it is the branded top card, and the titled cluster it sits in, such as Similar apps). Nothing comes from AppstoreSpy's database; to search AppstoreSpy's database, use `GET /play/apps`. The page is crawled on demand and kept; `freshness` sets how old a kept result may be before it is crawled again, and `live` keeps one for 5 minutes. `q` is normalized (Unicode NFKC, trimmed, inner whitespace collapsed, case-folded) and must be 1 to 100 characters after that; `query` in the response is the normalized form. `total` is how many results the page held; `limit` returns only the first ones and leaves `total` and the positions as they are. There is no paging: a larger `limit` reads the same kept page. No results is a 200 with `total` 0. A call waits for a running crawl for up to about 30 seconds and answers 202 with the crawl state if it is still running; repeat the same request to get the results. Pass `wait=false` to get the 202 immediately. Repeated requests for the same query, country and language share one crawl. The call that queues a crawl costs the crawl price, even when it answers 202; a call served from a kept result costs the read price; a 202 to a call that found the crawl already running costs nothing, and so do a 400, a 422, a 429 and any 5xx, a failed crawl (502) included. For batch or scheduled keyword crawls, `POST /jobs/search` and `GET /jobs/search` stay available.\n\nCost: 3 credits per call"
           },
           "response": []
         }
@@ -1779,7 +1899,7 @@
                 }
               ]
             },
-            "description": "Lists the keyword crawl jobs you have submitted, filtered by store, term, country or last-updated window. Each result carries the job's current state and, once finished, its results."
+            "description": "Lists the keyword crawl jobs you have submitted, filtered by store, term, country or last-updated window. Each result carries the job's current state and, once finished, its results. For one query's live Google Play result page in a single call, with each app's card fields, use `GET /play/search`.\n\nCost: 1 credit per call"
           },
           "response": []
         },
@@ -1808,7 +1928,7 @@
               ],
               "query": []
             },
-            "description": "Submits a keyword crawl job for one search term in one store and country. Returns the created job immediately; poll `GET /jobs/search` with the returned id to collect the results.",
+            "description": "Submits a keyword crawl job for one search term in one store and country. Returns the created job immediately; poll `GET /jobs/search` with the returned id to collect the results. For one query's live Google Play result page in a single call, use `GET /play/search`.\n\nCost: 1 credit per call",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"filter\": {}\n}",
@@ -1872,7 +1992,7 @@
                 }
               ]
             },
-            "description": "Returns Google Play search autocomplete suggestions for a term in one country and language. Responds 202 with a partial result while a fresh crawl is in progress; `freshness` sets how old a cached result may be before it is recrawled."
+            "description": "Returns Google Play search autocomplete suggestions for a term in one country and language. Responds 202 with a partial result while a fresh crawl is in progress; `freshness` sets how old a cached result may be before it is recrawled.\n\nCost: 1 credit per call"
           },
           "response": []
         }
