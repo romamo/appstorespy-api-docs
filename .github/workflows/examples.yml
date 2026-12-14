@@ -11,6 +11,7 @@ on:
     paths:
       - 'examples/**'
       - '.github/workflows/examples.yml'
+      - 'tools/check_mcp_example.py'
 
 permissions:
   contents: read
@@ -53,3 +54,18 @@ jobs:
       - name: quickstart.py
         if: steps.key.outputs.present == 'true'
         run: uv run --no-project --with httpx python examples/quickstart.py
+
+  # Sends initialize and tools/list to the server in examples/mcp.json. They
+  # need no key, so this job runs on fork pull requests too.
+  mcp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: examples/mcp.json
+        run: uv run --no-project python tools/check_mcp_example.py
