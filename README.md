@@ -2,7 +2,7 @@
 
 Google Play and App Store market intelligence over a REST API: app metadata, reviews,
 rankings, download and revenue estimates, developer lookup, keyword suggestions and
-LiveOps events, across 13 million apps and 100 countries.
+LiveOps events, across 18 million apps and 100 countries.
 
 This repository holds the things that are easier to read than to describe: runnable
 examples, a Postman collection, and the ruleset the contract is linted against.
