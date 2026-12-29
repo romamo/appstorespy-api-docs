@@ -126,7 +126,7 @@
                 {
                   "key": "include",
                   "value": "",
-                  "description": "Field groups to add to the response, separated by comma(,). `metrics` adds our computed figures (`downloads*`, `revenue*`, `top_countries_*`) on top of `fields`; once per-app pricing applies (see /pricing.json) it costs its price per app in the response, on top of the call.",
+                  "description": "Field groups to add to the response, separated by comma(,). `metrics` adds our computed figures (`downloads*`, `revenue*`, `top_countries_*`) on top of `fields`; it costs 1 credit per app in the response, on top of the call.",
                   "disabled": true
                 },
                 {
@@ -175,7 +175,7 @@
                 {
                   "key": "include",
                   "value": "",
-                  "description": "Field groups to add to the response, separated by comma(,). `metrics` adds our computed figures (`downloads*`, `revenue*`, `top_countries_*`) on top of `fields`; once per-app pricing applies (see /pricing.json) it costs its price per app in the response, on top of the call.",
+                  "description": "Field groups to add to the response, separated by comma(,). `metrics` adds our computed figures (`downloads*`, `revenue*`, `top_countries_*`) on top of `fields`; it costs 1 credit per app in the response, on top of the call.",
                   "disabled": true
                 }
               ]
@@ -221,7 +221,7 @@
                 {
                   "key": "include",
                   "value": "",
-                  "description": "Field groups to add to the response, separated by comma(,). `metrics` adds our computed figures (`downloads*`, `revenue*`, `top_countries_*`) on top of `fields`; once per-app pricing applies (see /pricing.json) it costs its price per app in the response, on top of the call.",
+                  "description": "Field groups to add to the response, separated by comma(,). `metrics` adds our computed figures (`downloads*`, `revenue*`, `top_countries_*`) on top of `fields`; it costs 1 credit per app in the response, on top of the call.",
                   "disabled": true
                 }
               ]
@@ -308,7 +308,7 @@
                 {
                   "key": "country",
                   "value": "",
-                  "description": "Country for which return data, case-insensitive (`us` or `US`). By default: US.",
+                  "description": "Storefront, an ISO 3166-1 alpha-2 code, case-insensitive (`us` or `US`); default `US`. It sets `available` and `url`. Revenue and download estimates are worldwide and don't change with it.",
                   "disabled": true
                 },
                 {
@@ -320,7 +320,7 @@
                 {
                   "key": "include",
                   "value": "",
-                  "description": "Field groups to add to the response, separated by comma(,). `metrics` adds our computed figures (`downloads*`, `revenue*`, `top_countries_*`) on top of `fields`; once per-app pricing applies (see /pricing.json) it costs its price per app in the response, on top of the call.",
+                  "description": "Field groups to add to the response, separated by comma(,). `metrics` adds our computed figures (`downloads*`, `revenue*`, `top_countries_*`) on top of `fields`; it costs 1 credit per app in the response, on top of the call.",
                   "disabled": true
                 }
               ],
@@ -361,7 +361,7 @@
                 {
                   "key": "country",
                   "value": "",
-                  "description": "Country for which return data, case-insensitive (`us` or `US`). By default: US.",
+                  "description": "Storefront to crawl, an ISO 3166-1 alpha-2 code, case-insensitive (`us` or `US`); default `US`.",
                   "disabled": true
                 },
                 {
@@ -425,8 +425,8 @@
                 },
                 {
                   "key": "sort",
-                  "value": "rating,-date",
-                  "description": "Sort params separated by comma(,)",
+                  "value": "stars,-created",
+                  "description": "Sort fields separated by comma(,), a leading `-` sorts descending: `created`, `stars`, `comment`, `title`, `user_name`, `country`, `app` (`date`, `rating` and `review` also sort, as `created`, `stars` and `comment`)",
                   "disabled": true
                 }
               ],
@@ -626,7 +626,7 @@
                 }
               ]
             },
-            "description": "Get the developer's apps estimates, one row per month from `start`'s month to `end`'s.\n\nOnce per-app pricing applies (see /pricing.json), a range longer than 12 months answers 422, which costs nothing; read a longer history in yearly requests.\n\nCost: 1 credit per call"
+            "description": "Get the developer's apps estimates, one row per month from `start`'s month to `end`'s.\n\nA range longer than 12 months answers 422, which costs nothing; read a longer history in yearly requests.\n\nCost: 1 credit per call"
           },
           "response": []
         },
@@ -670,7 +670,7 @@
                 }
               ]
             },
-            "description": "Get App Store apps estimates: one row per app and month from `start`'s month to `end`'s.\n\nPriced per app once per-app pricing applies (see /pricing.json): each distinct id costs the per-app price, at most 100 ids and 12 months per request; more answers 422, which costs nothing.\n\nCost: 1 credit per app"
+            "description": "Get App Store apps estimates: one row per app and month from `start`'s month to `end`'s.\n\nPriced per app: each distinct id costs 1 credit, at most 100 ids and 12 months per request; more answers 422, which costs nothing. For example, 26 ids cost 26 credits; the X-Cost header says what a call cost and X-Remaining-Credits the balance left.\n\nCost: 1 credit per app"
           },
           "response": []
         },
@@ -964,7 +964,7 @@
                 {
                   "key": "include",
                   "value": "",
-                  "description": "Field groups to add to the response, separated by comma(,). `metrics` adds our computed figures (`downloads*`, `revenue*`, `top_countries_*`) on top of `fields`; once per-app pricing applies (see /pricing.json) it costs its price per app in the response, on top of the call.",
+                  "description": "Field groups to add to the response, separated by comma(,). `metrics` adds our computed figures (`downloads*`, `revenue*`, `top_countries_*`) on top of `fields`; it costs 1 credit per app in the response, on top of the call.",
                   "disabled": true
                 },
                 {
@@ -1013,7 +1013,7 @@
                 {
                   "key": "include",
                   "value": "",
-                  "description": "Field groups to add to the response, separated by comma(,). `metrics` adds our computed figures (`downloads*`, `revenue*`, `top_countries_*`) on top of `fields`; once per-app pricing applies (see /pricing.json) it costs its price per app in the response, on top of the call.",
+                  "description": "Field groups to add to the response, separated by comma(,). `metrics` adds our computed figures (`downloads*`, `revenue*`, `top_countries_*`) on top of `fields`; it costs 1 credit per app in the response, on top of the call.",
                   "disabled": true
                 }
               ]
@@ -1059,7 +1059,7 @@
                 {
                   "key": "include",
                   "value": "",
-                  "description": "Field groups to add to the response, separated by comma(,). `metrics` adds our computed figures (`downloads*`, `revenue*`, `top_countries_*`) on top of `fields`; once per-app pricing applies (see /pricing.json) it costs its price per app in the response, on top of the call.",
+                  "description": "Field groups to add to the response, separated by comma(,). `metrics` adds our computed figures (`downloads*`, `revenue*`, `top_countries_*`) on top of `fields`; it costs 1 credit per app in the response, on top of the call.",
                   "disabled": true
                 }
               ]
@@ -1146,7 +1146,7 @@
                 {
                   "key": "country",
                   "value": "",
-                  "description": "Country for which return data, case-insensitive (`us` or `US`). By default: US.",
+                  "description": "Storefront, an ISO 3166-1 alpha-2 code, case-insensitive (`us` or `US`); default `US`. It sets the per-country fields (`rating_value`, `review_count`, `rating_histogram`, `price`, `free`, `currency`, `iap_price_min`, `iap_price_max`, `content_rating`, `country_crawled`) and `url`. Revenue and download estimates are worldwide and don't change with it.",
                   "disabled": true
                 },
                 {
@@ -1158,7 +1158,7 @@
                 {
                   "key": "include",
                   "value": "",
-                  "description": "Field groups to add to the response, separated by comma(,). `metrics` adds our computed figures (`downloads*`, `revenue*`, `top_countries_*`) on top of `fields`; once per-app pricing applies (see /pricing.json) it costs its price per app in the response, on top of the call.",
+                  "description": "Field groups to add to the response, separated by comma(,). `metrics` adds our computed figures (`downloads*`, `revenue*`, `top_countries_*`) on top of `fields`; it costs 1 credit per app in the response, on top of the call.",
                   "disabled": true
                 }
               ],
@@ -1170,7 +1170,7 @@
                 }
               ]
             },
-            "description": "Returns the full Google Play listing for a single app, looked up by its bundle id. Use `country` to select the storefront and `language` for the metadata language; `fields` limits the response to the columns you need. Values are AppStoreSpy's latest crawl: `country_crawled` says when the selected country was read.\n\nCost: 1 credit per call"
+            "description": "Returns the full Google Play listing for a single app, looked up by its bundle id. Use `country` to select the storefront and `language` for the metadata language; `fields` limits the response to the columns you need. Values are AppStoreSpy's latest crawl: `country_crawled` says when the selected country was read. An app that is not in AppstoreSpy's database yet, such as a new hit of `GET /play/search`, answers 404; `GET /play/apps/{id}/listing` crawls its store listing from Google Play.\n\nCost: 1 credit per call"
           },
           "response": []
         },
@@ -1223,7 +1223,7 @@
                 }
               ]
             },
-            "description": "Get Google Play apps daily installs.\n\n`ipd` is derived from the cumulative install total: each increase is spread evenly across the elapsed days since the total last changed, so collection gaps and lagging reports are amortised rather than reported as a single-day spike. Values are raw and never negative.\n\nBy default these are unsmoothed figures. AppstoreSpy's Daily Installs chart additionally applies a moving average for readability. Pass `smooth=true` to get that series: a centered, triangular-weighted 9-day moving average of `ipd` (weights 1,2,3,4,5,4,3,2,1; days without data are skipped and the weights renormalised). Neighbouring days outside `start`/`end` are included in the window, so the first and last days are smoothed the same way as the rest.\n\nRate limited per API key to 60/minute, counted once per call whatever the number of ids; above it the call answers 429, which costs no credits.\n\nOnce per-app pricing applies (see /pricing.json), a range longer than 12 months answers 422, which costs nothing; read a longer history in yearly requests.\n\nCost: 3 credits per call"
+            "description": "Get Google Play apps daily installs.\n\n`ipd` is derived from the cumulative install total: each increase is spread evenly across the elapsed days since the total last changed, so collection gaps and lagging reports are amortised rather than reported as a single-day spike. Values are raw and never negative.\n\nBy default these are unsmoothed figures. AppstoreSpy's Daily Installs chart additionally applies a moving average for readability. Pass `smooth=true` to get that series: a centered, triangular-weighted 9-day moving average of `ipd` (weights 1,2,3,4,5,4,3,2,1; days without data are skipped and the weights renormalised). Neighbouring days outside `start`/`end` are included in the window, so the first and last days are smoothed the same way as the rest.\n\nRate limited per API key to 60/minute, counted once per call whatever the number of ids; above it the call answers 429, which costs no credits.\n\nA range longer than 12 months answers 422, which costs nothing; read a longer history in yearly requests.\n\nCost: 3 credits per call"
           },
           "response": []
         },
@@ -1264,7 +1264,7 @@
                 {
                   "key": "freshness",
                   "value": "",
-                  "description": "How old a kept listing may be before it is crawled again.",
+                  "description": "How old a kept listing may be before it is crawled again; `live` keeps it for 5 minutes, long enough to repeat a call that answered 202.",
                   "disabled": true
                 },
                 {
@@ -1282,7 +1282,7 @@
                 }
               ]
             },
-            "description": "Returns the store listing of one app for a country and language exactly as Google Play serves it: title, short and full description, what's new, icon, feature graphic, trailer and screenshots. Any language Google Play Console accepts can be requested. The listing is crawled on demand and kept; `freshness` sets how old a kept listing may be before it is crawled again. A call waits for a running crawl for up to about 30 seconds and answers 202 with the crawl state if it is still running; repeat the same request to get the listing. Pass `wait=false` to get the 202 immediately. Repeated requests for the same listing share one crawl. `translated` tells whether Google Play machine-translated the texts instead of showing a translation the developer supplied. The call that queues a crawl costs the crawl price, even when it answers 202; a call served from a kept listing, including a kept not-found, costs the read price; a 202 to a call that found the crawl already running costs nothing, and so do a 400, a 422, a 429 and any 5xx, a failed crawl (502) included.\n\nCost: 3 credits per call"
+            "description": "Returns the store listing of one app for a country and language exactly as Google Play serves it: title, short and full description, what's new, icon, feature graphic, trailer and screenshots, with the installs, ratings, version, dates, developer, category, prices, ads and content rating the page shows. Any language Google Play Console accepts can be requested. The listing is crawled on demand and kept; `freshness` sets how old a kept listing may be before it is crawled again. This is the way to refresh one app: a crawl in a language `GET /play/apps/{id}` takes also updates the app in AppstoreSpy's database, or adds it, and `GET /play/apps/{id}` shows it shortly after. A call waits for a running crawl for up to about 30 seconds and answers 202 with the crawl state if it is still running; repeat the same request to get the listing. Pass `wait=false` to get the 202 immediately. Repeated requests for the same listing share one crawl. `translated` tells whether Google Play machine-translated the texts instead of showing a translation the developer supplied. The call that queues a crawl costs the crawl price, even when it answers 202; a call served from a kept listing, including a kept not-found, costs the read price; a 202 to a call that found the crawl already running costs nothing, and so do a 400, a 422, a 429 and any 5xx, a failed crawl (502) included.\n\nCost: 3 credits per call"
           },
           "response": []
         },
@@ -1311,7 +1311,7 @@
                 {
                   "key": "country",
                   "value": "",
-                  "description": "Country for which return data, case-insensitive (`us` or `US`). By default: US.",
+                  "description": "Storefront to crawl, an ISO 3166-1 alpha-2 code, case-insensitive (`us` or `US`); default `US`.",
                   "disabled": true
                 },
                 {
@@ -1329,7 +1329,7 @@
                 }
               ]
             },
-            "description": "Queues a fresh crawl of one Google Play app for the given country and language. Returns 200 once the job is accepted; the updated data appears on the app endpoints after the crawl completes.\n\nCost: 1 credit per call"
+            "description": "Queues a fresh crawl of one Google Play app for the given country and language. Returns 200 once the job is accepted; the updated data appears on the app endpoints after the crawl completes. Meant for refreshing apps in bulk; to refresh one app and get its data in the answer, call `GET /play/apps/{id}/listing`.\n\nCost: 1 credit per call"
           },
           "response": []
         },
@@ -1375,8 +1375,8 @@
                 },
                 {
                   "key": "sort",
-                  "value": "stars,-likes",
-                  "description": "Sort params separated by comma(,)",
+                  "value": "stars,-created",
+                  "description": "Sort fields separated by comma(,), a leading `-` sorts descending: `created`, `stars`, `likes`, `replied`, `version` (`rating` also sorts, as `stars`)",
                   "disabled": true
                 }
               ],
@@ -1576,7 +1576,7 @@
                 }
               ]
             },
-            "description": "Get the developer's apps estimates, one row per month from `start`'s month to `end`'s.\n\nOnce per-app pricing applies (see /pricing.json), a range longer than 12 months answers 422, which costs nothing; read a longer history in yearly requests.\n\nCost: 1 credit per call"
+            "description": "Get the developer's apps estimates, one row per month from `start`'s month to `end`'s.\n\nA range longer than 12 months answers 422, which costs nothing; read a longer history in yearly requests.\n\nCost: 1 credit per call"
           },
           "response": []
         },
@@ -1620,7 +1620,7 @@
                 }
               ]
             },
-            "description": "Get Google Play apps estimates: one row per app and month from `start`'s month to `end`'s.\n\nPriced per app once per-app pricing applies (see /pricing.json): each distinct id costs the per-app price, at most 100 ids and 12 months per request; more answers 422, which costs nothing.\n\nCost: 1 credit per app"
+            "description": "Get Google Play apps estimates: one row per app and month from `start`'s month to `end`'s.\n\nPriced per app: each distinct id costs 1 credit, at most 100 ids and 12 months per request; more answers 422, which costs nothing. For example, 26 ids cost 26 credits; the X-Cost header says what a call cost and X-Remaining-Credits the balance left.\n\nCost: 1 credit per app"
           },
           "response": []
         },
@@ -1826,7 +1826,7 @@
                 }
               ]
             },
-            "description": "Returns the apps Google Play shows on the first page of its search for a query, in the store's order, for a country and language: position, id and the fields of each search card (name, icon, developer, rating, whether it is the branded top card, and the titled cluster it sits in, such as Similar apps). Nothing comes from AppstoreSpy's database; to search AppstoreSpy's database, use `GET /play/apps`. The page is crawled on demand and kept; `freshness` sets how old a kept result may be before it is crawled again, and `live` keeps one for 5 minutes. `q` is normalized (Unicode NFKC, trimmed, inner whitespace collapsed, case-folded) and must be 1 to 100 characters after that; `query` in the response is the normalized form. `total` is how many results the page held; `limit` returns only the first ones and leaves `total` and the positions as they are. There is no paging: a larger `limit` reads the same kept page. No results is a 200 with `total` 0. A call waits for a running crawl for up to about 30 seconds and answers 202 with the crawl state if it is still running; repeat the same request to get the results. Pass `wait=false` to get the 202 immediately. Repeated requests for the same query, country and language share one crawl. The call that queues a crawl costs the crawl price, even when it answers 202; a call served from a kept result costs the read price; a 202 to a call that found the crawl already running costs nothing, and so do a 400, a 422, a 429 and any 5xx, a failed crawl (502) included. For batch or scheduled keyword crawls, `POST /jobs/search` and `GET /jobs/search` stay available.\n\nCost: 3 credits per call"
+            "description": "Returns the apps Google Play shows on the first page of its search for a query, in the store's order, for a country and language: position, id and the fields of each search card (name, icon, developer, rating, whether it is the branded top card, and the titled cluster it sits in, such as Similar apps). Nothing comes from AppstoreSpy's database; to search AppstoreSpy's database, use `GET /play/apps`. A hit may not be in AppstoreSpy's database yet, so `GET /play/apps/{id}` can answer 404 for it, while `GET /play/apps/{id}/listing` reads the store listing of any hit. The page is crawled on demand and kept; `freshness` sets how old a kept result may be before it is crawled again, and `live` keeps one for 5 minutes. `q` is normalized (Unicode NFKC, trimmed, inner whitespace collapsed, case-folded) and must be 1 to 100 characters after that; `query` in the response is the normalized form. `total` is how many results the page held; `limit` returns only the first ones and leaves `total` and the positions as they are. There is no paging: a larger `limit` reads the same kept page. No results is a 200 with `total` 0. A call waits for a running crawl for up to about 30 seconds and answers 202 with the crawl state if it is still running; repeat the same request to get the results. Pass `wait=false` to get the 202 immediately. Repeated requests for the same query, country and language share one crawl. The call that queues a crawl costs the crawl price, even when it answers 202; a call served from a kept result costs the read price; a 202 to a call that found the crawl already running costs nothing, and so do a 400, a 422, a 429 and any 5xx, a failed crawl (502) included. For batch or scheduled keyword crawls, `POST /jobs/search` and `GET /jobs/search` stay available.\n\nCost: 3 credits per call"
           },
           "response": []
         }
@@ -1969,7 +1969,7 @@
                 {
                   "key": "q",
                   "value": "",
-                  "description": "",
+                  "description": "The term; at least one non-whitespace character.",
                   "disabled": false
                 },
                 {
