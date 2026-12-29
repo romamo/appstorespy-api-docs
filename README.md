@@ -182,7 +182,7 @@ language the way Google Play spells it in the requested language.
 |---|---|
 | `any` (default) | the latest listing AppstoreSpy holds, whatever its age; a crawl only when it holds none |
 | `1d`, `7d`, `30d` | an earlier crawl up to that age, else a new crawl |
-| `live` | the same with a limit of 5 minutes: use it to refresh an app |
+| `live` | always a new crawl, or the one already running for this listing: use it to refresh an app |
 
 `crawled` says how old the data is, and `source` where it comes from: `crawl` (crawled while
 the call waited), `kept` (an earlier crawl) or `database` (the app as AppstoreSpy last stored
@@ -193,9 +193,19 @@ With `any`, an app removed from Google Play answers `200` with its last known li
 another language than the one asked for; `language` names it. The other values answer `404`
 for an app that is not on Google Play.
 
-A call waits for a running crawl for up to about 30 seconds, then answers `202` with the
-crawl state; repeat the same request to get the listing. `wait=false` returns the `202` at
-once.
+A call waits for a running crawl for up to about 30 seconds, then answers `202` with a
+`crawl_id` and a `result_url`. `wait=false` returns the `202` at once. Call `result_url`, the
+same path with `crawl_id`, `country` and `language`, until it answers `200`:
+
+```bash
+curl -s -H 'API-KEY: YOUR_KEY' \
+  'https://api.appstorespy.com/v1/play/apps/com.whatsapp/listing?country=US&language=en_US&crawl_id=CRAWL_ID'
+```
+
+A call with `crawl_id` never queues a crawl. Do not repeat a `freshness=live` call instead:
+once the crawl ends, that queues and charges a new one. If a newer crawl of the same listing
+replaced yours, the answer is the newer one's and its `crawl_id` says so; `502` means the
+crawl failed. `crawl_id` and `freshness` together answer `400`.
 
 A crawl costs 1 credit and reading the data 1 more:
 
@@ -203,12 +213,13 @@ A crawl costs 1 credit and reading the data 1 more:
 |---|---|
 | Served from a kept listing or the database, a kept `404` included | 1 |
 | Queued a crawl and answers with the listing or a `404` | 2 |
-| Queued a crawl and answers `202` | 1, and 1 more for the repeat that gets the listing |
+| Queued a crawl and answers `202` | 1 |
+| Gets that crawl's result by `crawl_id` | 1 |
 | `202` for a crawl another call queued | 0 |
 | `400`, `422`, `429` and `5xx` | 0 |
 
 The `X-Cost` response header carries what was charged. A call needs 2 credits in the balance
-to start; what it does not use is refunded.
+to start, a call with `crawl_id` 1; what it does not use is refunded.
 
 ## iPhone Duo screenshots
 
