@@ -165,22 +165,38 @@ curl -s -X POST -H 'API-KEY: YOUR_KEY' -H 'Content-Type: application/json' \
 
 ## Listings in any language
 
-`GET /{store}/apps/{id}` serves the languages AppstoreSpy stores. For the exact store
-listing in any other language, `GET /play/apps/{id}/listing?country=ID&language=id`
-crawls Google Play on demand and returns the listing as Google Play serves it: title,
-short and full description, what's new, icon, feature graphic, trailer and screenshots
-in Google's order. `language` takes any Google Play Console locale (`id`, `th`, `hi_IN`,
+`GET /{store}/apps/{id}` serves the languages AppstoreSpy stores. For the store listing in
+any language, `GET /play/apps/{id}/listing?country=ID&language=id` returns the title, short
+and full description, what's new, icon, feature graphic, trailer, screenshots, installs,
+rating, version, developer, category, price and the other facts the store page shows. It
+reads what AppstoreSpy holds and crawls Google Play when it holds nothing. `language` takes any Google Play Console locale (`id`, `th`, `hi_IN`,
 `ur`, `fa`, `ms`, `pt_PT`, `es_ES`, `uk`, …).
 
 `translated` is `true` when Google Play is showing a machine translation because the
 developer has not supplied that language; `translated_from` then names the source
 language the way Google Play spells it in the requested language.
 
-The listing is kept once crawled. `freshness` (`1d`, `7d`, `30d`, default `1d`) says how
-old a kept listing may be before it is crawled again. A call waits for a running crawl for
+`freshness` says how old the listing may be:
+
+| `freshness` | Answer |
+|---|---|
+| `any` (default) | the latest listing AppstoreSpy holds, whatever its age; a crawl only when it holds none |
+| `1d`, `7d`, `30d` | an earlier crawl up to that age, else a new crawl |
+| `live` | the same with a limit of 5 minutes: use it to refresh an app |
+
+`crawled` says how old the data is, and `source` where it comes from: `crawl` (crawled while
+the call waited), `kept` (an earlier crawl) or `database` (the app as AppstoreSpy last stored
+it, where `translated` is `null`).
+
+With `any`, an app removed from Google Play answers `200` with its last known listing:
+`available` is `false` and `removed` says when AppstoreSpy detected it. Its texts can be in
+another language than the one asked for; `language` names it. The other values answer `404`
+for an app that is not on Google Play.
+
+A call waits for a running crawl for
 up to about 30 seconds, then answers `202` with the crawl state; repeat the same request to
 get the listing. `wait=false` returns the `202` at once. A call that queues a crawl costs
-the crawl price; a call served from a kept listing costs the read price; a `202` for a crawl
+the crawl price; a call served from a kept listing or the database costs the read price; a `202` for a crawl
 someone else queued costs nothing. The `X-Cost` response header carries what was charged.
 
 ## iPhone Duo screenshots
