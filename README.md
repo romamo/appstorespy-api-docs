@@ -193,11 +193,22 @@ With `any`, an app removed from Google Play answers `200` with its last known li
 another language than the one asked for; `language` names it. The other values answer `404`
 for an app that is not on Google Play.
 
-A call waits for a running crawl for
-up to about 30 seconds, then answers `202` with the crawl state; repeat the same request to
-get the listing. `wait=false` returns the `202` at once. A call that queues a crawl costs
-the crawl price; a call served from a kept listing or the database costs the read price; a `202` for a crawl
-someone else queued costs nothing. The `X-Cost` response header carries what was charged.
+A call waits for a running crawl for up to about 30 seconds, then answers `202` with the
+crawl state; repeat the same request to get the listing. `wait=false` returns the `202` at
+once.
+
+A crawl costs 1 credit and reading the data 1 more:
+
+| Call | Credits |
+|---|---|
+| Served from a kept listing or the database, a kept `404` included | 1 |
+| Queued a crawl and answers with the listing or a `404` | 2 |
+| Queued a crawl and answers `202` | 1, and 1 more for the repeat that gets the listing |
+| `202` for a crawl another call queued | 0 |
+| `400`, `422`, `429` and `5xx` | 0 |
+
+The `X-Cost` response header carries what was charged. A call needs 2 credits in the balance
+to start; what it does not use is refunded.
 
 ## iPhone Duo screenshots
 
