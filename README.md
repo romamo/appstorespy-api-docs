@@ -194,8 +194,9 @@ another language than the one asked for; `language` names it. The other values a
 for an app that is not on Google Play.
 
 A call waits for a running crawl for up to about 30 seconds, then answers `202` with a
-`crawl_id` and a `result_url`. `wait=false` returns the `202` at once. Call `result_url`, the
-same path with `crawl_id`, `country` and `language`, until it answers `200`:
+`crawl_id` and a `result_url`. `wait=false` returns the `202` at once. Wait the seconds its
+`Retry-After` header names (10), then call `result_url`, the same path with `crawl_id`,
+`country` and `language`; repeat until it answers `200`:
 
 ```bash
 curl -s -H 'API-KEY: YOUR_KEY' \
