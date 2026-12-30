@@ -337,6 +337,71 @@
           "response": []
         },
         {
+          "name": "Get the App Store listing of an app.",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/ios/apps/:id/listing",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ios",
+                "apps",
+                ":id",
+                "listing"
+              ],
+              "query": [
+                {
+                  "key": "country",
+                  "value": "",
+                  "description": "App storefront, case-insensitive (`us` or `US`). By default: US.",
+                  "disabled": true
+                },
+                {
+                  "key": "language",
+                  "value": "",
+                  "description": "Language of the listing. By default: en_US.",
+                  "disabled": true
+                },
+                {
+                  "key": "freshness",
+                  "value": "",
+                  "description": "How old the listing may be. `any` takes the latest one AppstoreSpy holds, unavailable apps included, and crawls only without one; `1d`, `7d` and `30d` crawl again once the kept listing is older; `live` always crawls, or joins a crawl of this listing already running.",
+                  "disabled": true
+                },
+                {
+                  "key": "wait",
+                  "value": "",
+                  "description": "Wait for a running crawl, or answer 202 right away.",
+                  "disabled": true
+                },
+                {
+                  "key": "crawl_id",
+                  "value": "",
+                  "description": "Get the result of a crawl a 202 named, with the same country and language. Queues no crawl. Not together with `freshness`.",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "333903271",
+                  "description": "App Store app id: the numeric id (447188370) or the id as the store shows it (id447188370). A store link cannot be passed in the path; pass the id from it"
+                }
+              ]
+            },
+            "description": "Returns the store page of one app for a storefront and language: name, subtitle, description, promotional text, what's new, icon, trailer and screenshots by device, with the ratings, version, dates, size, price, developer, seller, category, age rating, devices, languages and links the page shows. By default (`freshness=any`) the answer is the latest listing AppstoreSpy holds, whatever its age, and the App Store is crawled only when there is none; `source` says where it comes from and `crawled` how old it is. An app that left the App Store, or this storefront, answers with its last known listing, `available` false and `removed`. With `1d`, `7d` or `30d` the listing is as the App Store serves it, crawled again once the kept one is older than that; `live` always crawls and never serves a kept one. With these an app that is not in the storefront as an iPhone or iPad app answers 404. `freshness=live` is the way to refresh one app: a crawl also updates the app in AppstoreSpy's database, or adds it, and `GET /ios/apps/{id}` shows it shortly after, not at once. Every language this call takes refreshes the database, its texts only in a language the app supports: `en_US`, `ar`, `en_GB`, `fr_FR`, `de_DE`, `pt_BR`, `it_IT`, `ja_JP`, `ko_KR`, `tr_TR`, `ru_RU`, `ar_SA`, `el_GR`, `es_MX`, `es_ES`, `zh_TW`, `th_TH`, `zh_CN`, `pt_PT`, `vi_VI`, `zh_HK`. A call waits for a running crawl for up to about 30 seconds and answers 202 with its `crawl_id` if it is still running; pass `wait=false` to get the 202 immediately. Then wait the seconds its `Retry-After` header names and call `result_url`, this path with `crawl_id`, to get the result: it never queues a crawl, while repeating a `live` call after the crawl ends queues and charges a new one. Repeat only while the answer is a 202: a 200, a 404 and a 502 are final, and each repeated 200 or 404 costs a read. Calls for the same listing share a running crawl. A crawl replaced by a newer one of the same listing answers with the newer one, a failed one with 502, and the credit of the 202 that queued it goes back to the account that made that call; `crawl_id` in the answer names the crawl the data comes from. A crawl and the reading of its data are priced apart (`tiers` in /pricing.json). The call that queues a crawl costs both when it answers with the result, a 404 included, and the crawl alone when it answers 202: the call with `crawl_id` that gets the listing costs the read price. A call served from a kept listing or the database, a kept not-found included, costs the read price; a 202 to a call that found the crawl already running costs nothing, and so do a 400, a 422, a 429 and any 5xx, a failed crawl (502) included. The rate limit counts only the calls that queue a crawl.\n\nCost: 2 credits per call"
+          },
+          "response": []
+        },
+        {
           "name": "Queue a recrawl of an App Store app.",
           "request": {
             "method": "GET",
@@ -379,7 +444,7 @@
                 }
               ]
             },
-            "description": "Queues a fresh crawl of one App Store app for the given storefront and language. Returns 200 once the job is accepted; the updated data appears on the app endpoints after the crawl completes.\n\nCost: 1 credit per call"
+            "description": "Deprecated: it stops working on 2027-04-15. Call `GET /ios/apps/{id}/listing?freshness=live` instead: it crawls the app, returns its data in the answer and refreshes the app in AppstoreSpy's database. Queues a fresh crawl of one App Store app for the given storefront and language. Returns 200 once the job is accepted; the updated data appears on the app endpoints after the crawl completes.\n\nCost: 1 credit per call"
           },
           "response": []
         },
@@ -408,25 +473,43 @@
                 {
                   "key": "country",
                   "value": "",
-                  "description": "App storefront, case-insensitive (`us` or `US`)",
+                  "description": "App storefront, case-insensitive (`us` or `US`). Omitted: every storefront, or `US` with `freshness`",
                   "disabled": true
                 },
                 {
                   "key": "fields",
                   "value": "",
-                  "description": "Fields to return separated by comma(,)",
+                  "description": "Fields to return separated by comma(,). `version`, `vote_sum` and `vote_count` only with `freshness`",
                   "disabled": true
                 },
                 {
                   "key": "limit",
                   "value": "",
-                  "description": "Count of reviews per page",
+                  "description": "Count of reviews to return, by default 10. With `freshness`: the first reviews of the page, by default all of them",
                   "disabled": true
                 },
                 {
                   "key": "sort",
                   "value": "stars,-created",
-                  "description": "Sort fields separated by comma(,), a leading `-` sorts descending: `created`, `stars`, `comment`, `title`, `user_name`, `country`, `app` (`date`, `rating` and `review` also sort, as `created`, `stars` and `comment`)",
+                  "description": "Sort fields separated by comma(,), a leading `-` sorts descending: `created`, `stars`, `comment`, `title`, `user_name`, `country`, `app` (`date`, `rating` and `review` also sort, as `created`, `stars` and `comment`). Not with `freshness`: the order is the store's, newest first",
+                  "disabled": true
+                },
+                {
+                  "key": "freshness",
+                  "value": "",
+                  "description": "Return the store's newest reviews from a crawl at most this old, crawling when the kept one is older; `live` is 5 minutes. Omitted: the reviews in AppstoreSpy's database.",
+                  "disabled": true
+                },
+                {
+                  "key": "wait",
+                  "value": "",
+                  "description": "With `freshness`: wait for a running crawl, or answer 202 right away.",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "description": "Only with `freshness`: the page of up to 50 reviews, 1 (the newest, the default) to 10.",
                   "disabled": true
                 }
               ],
@@ -438,7 +521,7 @@
                 }
               ]
             },
-            "description": "Returns user reviews for a single App Store app. Reviews are storefront-specific, so `country` changes which set is returned.\n\nCost: 1 credit per call"
+            "description": "Returns user reviews for a single App Store app. Reviews are storefront-specific, so `country` changes which set is returned. Without `freshness` the reviews come from AppstoreSpy's database and may be older than the store's newest. With `freshness` the call returns the store's newest reviews, newest first, one page at a time: up to 50 reviews a page and 10 pages, so up to 500 per app and storefront, crawled on demand and kept; `freshness` sets how old a kept page may be before it is crawled again, and `live` means crawled in the last 5 minutes. `page` picks the page, `limit` returns its first reviews (all of them by default), and the `Crawled` response header says when it was crawled. While a later page may hold reviews the response carries `Link: <url>; rel=\"next\"`. The store sometimes leaves a page out: such a gap is an empty list with `Page-Gap: true`, and the next pages may hold reviews; an empty list without that header is the end. The store does not tell a gap from an app with no reviews, so such an app has `Page-Gap: true` on every page. Pages count from the newest review, so a review written between two calls moves the rest down and one can come twice: drop repeats by `id`, and in a daily pull stop at the first `id` you already have. A call waits for a running crawl for up to about 30 seconds and answers 202 with the crawl state if it is still running; wait the seconds its `Retry-After` header names and repeat the same request. Pass `wait=false` to get the 202 immediately. Repeated requests for the same page share one crawl. The call that queues the crawl of a page costs the crawl price, even when it answers 202; a call served from a kept crawl, including a kept not-found, and a call without `freshness` cost the read price; a page with no reviews costs nothing, crawled or kept, and neither does a 202 to a call that found the crawl already running, a 400, a 422, a 429 and any 5xx, a failed crawl (502) included. A crawl that fails after its 202 is refunded to the account that queued it. The rate limit counts only the calls that queue a crawl. A call answered 202 pays the crawl price whatever the page turns out to hold.\n\nCost: 2 credits per call"
           },
           "response": []
         },
@@ -1364,7 +1447,7 @@
                 {
                   "key": "country",
                   "value": "",
-                  "description": "",
+                  "description": "With `freshness`: the store country (Google Play `gl`), case-insensitive, by default US. Without it, not used.",
                   "disabled": true
                 },
                 {
@@ -1382,7 +1465,19 @@
                 {
                   "key": "sort",
                   "value": "stars,-created",
-                  "description": "Sort fields separated by comma(,), a leading `-` sorts descending: `created`, `stars`, `likes`, `replied`, `version` (`rating` also sorts, as `stars`)",
+                  "description": "Sort fields separated by comma(,), a leading `-` sorts descending: `created`, `stars`, `likes`, `replied`, `version` (`rating` also sorts, as `stars`). Not with `freshness`: the order is the store's, newest first.",
+                  "disabled": true
+                },
+                {
+                  "key": "freshness",
+                  "value": "",
+                  "description": "Return the store's newest reviews from a crawl at most this old, crawling when the kept one is older; `live` is 5 minutes. Omitted: the reviews in AppstoreSpy's database.",
+                  "disabled": true
+                },
+                {
+                  "key": "wait",
+                  "value": "",
+                  "description": "With `freshness`: wait for a running crawl, or answer 202 right away.",
                   "disabled": true
                 }
               ],
@@ -1394,7 +1489,7 @@
                 }
               ]
             },
-            "description": "Returns user reviews for a single Google Play app. Reviews are country- and language-specific, so `country` and `language` change which set is returned.\n\nCost: 1 credit per call"
+            "description": "Returns user reviews for a single Google Play app. Reviews are country- and language-specific, so `country` and `language` change which set is returned. Without `freshness` the reviews come from AppstoreSpy's database and may be older than the store's newest. With `freshness` the call returns the store's newest reviews, newest first: one page of up to 150 reviews of the app for `country` (default US) and `language`, crawled on demand and kept; `freshness` sets how old a kept page may be before it is crawled again, and `live` means crawled in the last 5 minutes. `limit` returns the first reviews of that page, `sort` is refused with 400, a crawled review has `author_id` null, and the `Crawled` response header says when the page was crawled. A call waits for a running crawl for up to about 30 seconds and answers 202 with the crawl state if it is still running; repeat the same request to get the reviews. Pass `wait=false` to get the 202 immediately. Repeated requests for the same reviews share one crawl. The call that queues a crawl costs the crawl price, even when it answers 202; a call served from a kept crawl, including a kept not-found, and a call without `freshness` cost the read price; a 202 to a call that found the crawl already running costs nothing, and so do a 400, a 422, a 429 and any 5xx, a failed crawl (502) included. The rate limit counts only the calls that queue a crawl.\n\nCost: 1 credit per call"
           },
           "response": []
         },
@@ -1803,7 +1898,7 @@
                 {
                   "key": "language",
                   "value": "",
-                  "description": "Language of the search (Google Play `hl`), any Google Play Console locale except es_419 (400). By default: en_US.",
+                  "description": "Language of the search (Google Play `hl`), any Google Play Console locale. By default: en_US.",
                   "disabled": true
                 },
                 {
