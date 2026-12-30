@@ -4,7 +4,7 @@
 
 ### Changed
 
-- Postman collection regenerated from the live contract 4.4.0, now 40 operations: it has the App Store listing request, the reviews requests of both stores have the `freshness` and `wait` parameters, and the App Store recrawl request says that it stops working on 2027-04-15 (#49)
+- Postman collection regenerated from the live contract 4.4.0, now 40 operations: it has the App Store listing request, the reviews requests of both stores have the `freshness` and `wait` parameters and the App Store one `page`, and the App Store recrawl request says that it stops working on 2027-04-15 (#49)
 
 ### Deprecated
 

@@ -231,11 +231,11 @@ takes, also refreshes the app in AppstoreSpy.
 
 ### App Store listings
 
-`GET /ios/apps/{id}/listing?country=DE&language=de_DE` is the App Store counterpart, in the
-same Pro and Business plans. It returns the name, subtitle, description, promotional text,
-what's new, icon, trailer, screenshots by device (iPhone, iPad, Watch and both iPhone Duo
-displays), ratings, version, dates, size, price, developer, category, age rating, supported
-languages and links. `country` defaults to `US` and `language` to `en_US`.
+`GET /ios/apps/{id}/listing?country=DE&language=de_DE` is the App Store counterpart;
+both listings are in the Pro and Business plans. It returns the name, subtitle, description,
+promotional text, what's new, icon, trailer, screenshots by device (iPhone, iPad, Watch and
+both iPhone Duo displays), ratings, version, dates, size, price, developer, category, age
+rating, supported languages and links. `country` defaults to `US` and `language` to `en_US`.
 
 `freshness`, `wait` and `crawl_id` work as described above, with the same defaults, the same
 `202` answer and the same prices:
@@ -254,7 +254,8 @@ curl -s -H 'API-KEY: YOUR_KEY' \
 
 What differs from Google Play:
 
-- `language` takes the 21 languages AppstoreSpy stores for the App Store, listed in the contract, not every locale, and there is no `translated` field
+- `language` takes the 21 languages AppstoreSpy stores for the App Store, listed in the contract, not every locale, and there is no `translated` field. Vietnamese is `vi_VI` here, not the `vi` of `GET /ios/apps/{id}` and its recrawl, and there is no `es_419`: use `es_MX` or `es_ES`
+- With `source` `database`, `currency` is `null`, `age_rating` is for the US only and `rating_count` can be `null`
 - With `freshness=any`, an app that left the App Store or the storefront you asked for answers `200` with its last known listing and `available` `false`. The other values answer `404` for an app that is not in that storefront as an iPhone or iPad app
 - A crawl in any language the call takes also refreshes the app in AppstoreSpy, its texts only in a language the app supports. `GET /ios/apps/{id}` shows it shortly after, not at once
 
@@ -270,7 +271,8 @@ outer display of the iPhone Duo, as arrays of image URLs in the requested langua
 
 `GET /ios/apps/{id}` and `GET /ios/apps` return them. `POST /ios/apps/query` returns them
 only when `fields` names them, since they are not in its default field list. Neither is a
-filter.
+filter. `GET /ios/apps/{id}/listing` returns them as `screenshots.DuoInner` and
+`screenshots.DuoOuter`, empty lists when the app has none.
 
 ```bash
 curl -s -H "API-KEY: $API_KEY" \
