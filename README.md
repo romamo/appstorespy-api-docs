@@ -165,23 +165,69 @@ curl -s -X POST -H 'API-KEY: YOUR_KEY' -H 'Content-Type: application/json' \
 
 ## Listings in any language
 
-`GET /{store}/apps/{id}` serves the languages AppstoreSpy stores. For the exact store
-listing in any other language, `GET /play/apps/{id}/listing?country=ID&language=id`
-crawls Google Play on demand and returns the listing as Google Play serves it: title,
-short and full description, what's new, icon, feature graphic, trailer and screenshots
-in Google's order. `language` takes any Google Play Console locale (`id`, `th`, `hi_IN`,
-`ur`, `fa`, `ms`, `pt_PT`, `es_ES`, `uk`, …).
+`GET /{store}/apps/{id}` serves the languages AppstoreSpy stores. For the store listing in
+any language, `GET /play/apps/{id}/listing?country=ID&language=id` returns the title, short
+and full description, what's new, icon, feature graphic, trailer, screenshots, installs,
+rating, version, developer, category, price and the other facts the store page shows. It
+reads what AppstoreSpy holds and crawls Google Play when it holds nothing. `language` takes
+any Google Play Console locale (`id`, `th`, `hi_IN`, `ur`, `fa`, `ms`, `pt_PT`, `es_ES`,
+`uk`, …).
 
 `translated` is `true` when Google Play is showing a machine translation because the
 developer has not supplied that language; `translated_from` then names the source
 language the way Google Play spells it in the requested language.
 
-The listing is kept once crawled. `freshness` (`1d`, `7d`, `30d`, default `1d`) says how
-old a kept listing may be before it is crawled again. A call waits for a running crawl for
-up to about 30 seconds, then answers `202` with the crawl state; repeat the same request to
-get the listing. `wait=false` returns the `202` at once. A call that queues a crawl costs
-the crawl price; a call served from a kept listing costs the read price; a `202` for a crawl
-someone else queued costs nothing. The `X-Cost` response header carries what was charged.
+`freshness` says how old the listing may be:
+
+| `freshness` | Answer |
+|---|---|
+| `any` (default) | the latest listing AppstoreSpy holds, whatever its age; a crawl only when it holds none |
+| `1d`, `7d`, `30d` | an earlier crawl up to that age, else a new crawl |
+| `live` | always a new crawl, or the one already running for this listing |
+
+`crawled` says how old the data is, and `source` where it comes from: `crawl` (crawled while
+the call waited), `kept` (an earlier crawl) or `database` (the app as AppstoreSpy last stored
+it, where `translated` is `null`).
+
+With `any`, an app removed from Google Play answers `200` with its last known listing:
+`available` is `false` and `removed` says when AppstoreSpy detected it. Its texts can be in
+another language than the one asked for; `language` names it. The other values answer `404`
+for an app that is not on Google Play.
+
+A call waits for a running crawl for up to about 30 seconds, then answers `202` with a
+`crawl_id` and a `result_url`. `wait=false` returns the `202` at once. Wait the seconds its
+`Retry-After` header names (10), then call `result_url`, the same path with `crawl_id`,
+`country` and `language`. Repeat only while it answers `202`: a `200`, `404` or `502` is
+final, and each repeated `200` or `404` costs a read:
+
+```bash
+curl -s -H 'API-KEY: YOUR_KEY' \
+  'https://api.appstorespy.com/v1/play/apps/com.whatsapp/listing?country=US&language=en_US&crawl_id=CRAWL_ID'
+```
+
+A call with `crawl_id` never queues a crawl. Do not repeat a `freshness=live` call instead:
+once the crawl ends, that queues and charges a new one. If a newer crawl of the same listing
+replaced yours, the answer is the newer one's and its `crawl_id` says so. `502` means the
+crawl failed: the call costs nothing, and the credit of the `202` that queued the crawl goes
+back to the account that made that call. `crawl_id` and `freshness` together answer `400`.
+
+A crawl costs 1 credit and reading the data 1 more:
+
+| Call | Credits |
+|---|---|
+| Served from a kept listing or the database, a kept `404` included | 1 |
+| Queued a crawl and answers with the listing or a `404` | 2 |
+| Queued a crawl and answers `202` | 1 |
+| Gets that crawl's result by `crawl_id`, a `404` included | 1 |
+| `202` for a crawl another call queued | 0 |
+| `400`, `422`, `429` and `5xx` | 0 |
+
+The `X-Cost` response header carries what was charged. A call needs 2 credits in the balance
+to start, a call with `crawl_id` 1; what it does not use is refunded.
+
+`GET /play/apps/{id}/recrawl` is deprecated and stops working on 2027-04-15. Call the listing
+with `freshness=live` instead: it returns the data and, in a language `GET /play/apps/{id}`
+takes, also refreshes the app in AppstoreSpy.
 
 ## iPhone Duo screenshots
 
