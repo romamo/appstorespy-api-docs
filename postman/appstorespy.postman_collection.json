@@ -497,19 +497,25 @@
                 {
                   "key": "freshness",
                   "value": "",
-                  "description": "Return the store's newest reviews from a crawl at most this old, crawling when the kept one is older; `live` is 5 minutes. Omitted: the reviews in AppstoreSpy's database.",
+                  "description": "Return the store's newest reviews from a crawl at most this old, crawling when the kept one is older; `live` always crawls, or joins a crawl of this page already running. Omitted: the reviews in AppstoreSpy's database.",
                   "disabled": true
                 },
                 {
                   "key": "wait",
                   "value": "",
-                  "description": "With `freshness`: wait for a running crawl, or answer 202 right away.",
+                  "description": "With `freshness` or `crawl_id`: wait for a running crawl, or answer 202 right away.",
                   "disabled": true
                 },
                 {
                   "key": "page",
                   "value": "",
-                  "description": "Only with `freshness`: the page of up to 50 reviews, 1 (the newest, the default) to 10.",
+                  "description": "Only with `freshness` or `crawl_id`: the page of up to 50 reviews, 1 (the newest, the default) to 10.",
+                  "disabled": true
+                },
+                {
+                  "key": "crawl_id",
+                  "value": "",
+                  "description": "Get the page of a crawl a 202 named, with the same `country` and `page`. Queues no crawl. Not together with `freshness`.",
                   "disabled": true
                 }
               ],
@@ -521,7 +527,7 @@
                 }
               ]
             },
-            "description": "Returns user reviews for a single App Store app. Reviews are storefront-specific, so `country` changes which set is returned. Without `freshness` the reviews come from AppstoreSpy's database and may be older than the store's newest. With `freshness` the call returns the store's newest reviews, newest first, one page at a time: up to 50 reviews a page and 10 pages, so up to 500 per app and storefront, crawled on demand and kept; `freshness` sets how old a kept page may be before it is crawled again, and `live` means crawled in the last 5 minutes. `page` picks the page, `limit` returns its first reviews (all of them by default), and the `Crawled` response header says when it was crawled. While a later page may hold reviews the response carries `Link: <url>; rel=\"next\"`. The store sometimes leaves a page out: such a gap is an empty list with `Page-Gap: true`, and the next pages may hold reviews; an empty list without that header is the end. The store does not tell a gap from an app with no reviews, so such an app has `Page-Gap: true` on every page. Pages count from the newest review, so a review written between two calls moves the rest down and one can come twice: drop repeats by `id`, and in a daily pull stop at the first `id` you already have. A call waits for a running crawl for up to about 30 seconds and answers 202 with the crawl state if it is still running; wait the seconds its `Retry-After` header names and repeat the same request. Pass `wait=false` to get the 202 immediately. Repeated requests for the same page share one crawl. The call that queues the crawl of a page costs the crawl price, even when it answers 202; a call served from a kept crawl, including a kept not-found, and a call without `freshness` cost the read price; a page with no reviews costs nothing, crawled or kept, and neither does a 202 to a call that found the crawl already running, a 400, a 422, a 429 and any 5xx, a failed crawl (502) included. A crawl that fails after its 202 is refunded to the account that queued it. The rate limit counts only the calls that queue a crawl. A call answered 202 pays the crawl price whatever the page turns out to hold.\n\nCost: 2 credits per call"
+            "description": "Returns user reviews for a single App Store app. Reviews are storefront-specific, so `country` changes which set is returned. Without `freshness` the reviews come from AppstoreSpy's database and may be older than the store's newest. With `freshness` the call returns the store's newest reviews, newest first, one page at a time: up to 50 reviews a page and 10 pages, so up to 500 per app and storefront, crawled on demand and kept; `freshness` sets how old a kept page may be before it is crawled again, and `live` always crawls and never serves a kept page. `page` picks the page, `limit` returns its first reviews (all of them by default), and the `Crawled` and `Crawl-Id` response headers say when and by which crawl it was read. While a later page may hold reviews the response carries `Link: <url>; rel=\"next\"`. The store sometimes leaves a page out: such a gap is an empty list with `Page-Gap: true`, and the next pages may hold reviews; an empty list without that header is the end. The store does not tell a gap from an app with no reviews, so such an app has `Page-Gap: true` on every page. Pages count from the newest review, so a review written between two calls moves the rest down and one can come twice: drop repeats by `id`, and in a daily pull stop at the first `id` you already have. A call waits for a running crawl for up to about 30 seconds and answers 202 with its `crawl_id` if it is still running; pass `wait=false` to get the 202 immediately. Then wait the seconds its `Retry-After` header names and call `result_url`, this path with `crawl_id`, to get the page: it never queues a crawl, and takes `limit` and `fields` as any call. Repeating the same request works too with `1d`, `7d` or `30d`, with at least 2 credits left, though it costs 1; `result_url` needs 1. Repeating a `live` call after the crawl ends queues and charges a new one. Repeat only while the answer is a 202: a 200, a 404 and a 502 are final. Calls for the same page share a running crawl. A crawl replaced by a newer one of the same page answers with the newer one, a failed one with 502. A crawl and the reading of its page are priced apart (`tiers` in /pricing.json). The call that queues a crawl costs both when it answers with the page or a 404, and the crawl alone when it answers 202: the call that then gets the page costs the read price. A call served from a kept crawl, a kept not-found included, and a call without `freshness` cost the read price. A page with no reviews costs nothing, crawled or kept; when its crawl was queued by a call answered 202, that call has paid for the crawl. A 202 to a call that found the crawl already running costs nothing, and so do a 400, a 422, a 429 and any 5xx, a failed crawl (502) included. The credit of a 202 whose crawl fails goes back to the account that made that call. The rate limit counts only the calls that queue a crawl.\n\nCost: 2 credits per call"
           },
           "response": []
         },

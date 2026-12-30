@@ -249,7 +249,8 @@ rating, supported languages and links. `country` defaults to `US` and `language`
 
 ```bash
 curl -s -H 'API-KEY: YOUR_KEY' \
-  'https://api.appstorespy.com/v1/ios/apps/310633997/listing?country=US&language=en_US&freshness=7d'
+  'https://api.appstorespy.com/v1/ios/apps/310633997/listing?country=US&language=en_US&freshness=live'
+# X-Cost: 2
 ```
 
 What differs from Google Play:
