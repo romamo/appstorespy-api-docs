@@ -229,6 +229,40 @@ to start, a call with `crawl_id` 1; what it does not use is refunded.
 with `freshness=live` instead: it returns the data and, in a language `GET /play/apps/{id}`
 takes, also refreshes the app in AppstoreSpy.
 
+### App Store listings
+
+`GET /ios/apps/{id}/listing?country=DE&language=de_DE` is the App Store counterpart;
+both listings are in the Pro and Business plans. It returns the name, subtitle, description,
+promotional text, what's new, icon, trailer, screenshots by device (iPhone, iPad, Watch and
+both iPhone Duo displays), ratings, version, dates, size, price, developer, category, age
+rating, supported languages and links. `country` defaults to `US` and `language` to `en_US`.
+
+`freshness`, `wait` and `crawl_id` work as described above, with the same defaults, the same
+`202` answer and the same prices:
+
+| Call | Credits |
+|---|---|
+| Served from a kept listing or the database, or gets a crawl's result by `crawl_id` | 1 |
+| Queued a crawl and answers with its result | 2 |
+| Queued a crawl and answers `202` | 1 |
+| `202` for a crawl another call queued | 0 |
+
+```bash
+curl -s -H 'API-KEY: YOUR_KEY' \
+  'https://api.appstorespy.com/v1/ios/apps/310633997/listing?country=US&language=en_US&freshness=live'
+# X-Cost: 2
+```
+
+What differs from Google Play:
+
+- `language` takes the 21 languages AppstoreSpy stores for the App Store, listed in the contract, not every locale, and there is no `translated` field. Vietnamese is `vi_VI` here, not the `vi` of `GET /ios/apps/{id}` and its recrawl, and there is no `es_419`: use `es_MX` or `es_ES`
+- With `source` `database`, `currency` is `null`, `age_rating` is for the US only and `rating_count` can be `null`
+- With `freshness=any`, an app that left the App Store or the storefront you asked for answers `200` with its last known listing and `available` `false`. The other values answer `404` for an app that is not in that storefront as an iPhone or iPad app
+- A crawl in any language the call takes also refreshes the app in AppstoreSpy, its texts only in a language the app supports. `GET /ios/apps/{id}` shows it shortly after, not at once
+
+`GET /ios/apps/{id}/recrawl` is deprecated and stops working on 2027-04-15. Call the listing
+with `freshness=live` instead.
+
 ## iPhone Duo screenshots
 
 App Store apps carry two more screenshot sets besides `screenshots`:
@@ -238,7 +272,8 @@ outer display of the iPhone Duo, as arrays of image URLs in the requested langua
 
 `GET /ios/apps/{id}` and `GET /ios/apps` return them. `POST /ios/apps/query` returns them
 only when `fields` names them, since they are not in its default field list. Neither is a
-filter.
+filter. `GET /ios/apps/{id}/listing` returns them as `screenshots.DuoInner` and
+`screenshots.DuoOuter`, empty lists when the app has none.
 
 ```bash
 curl -s -H "API-KEY: $API_KEY" \
@@ -266,7 +301,7 @@ API key and cost the same credits as the endpoint each one wraps. See
 ## What is here
 
 - [`examples/`](examples) — a curl walkthrough, a Python quickstart, an MCP client config
-- [`postman/`](postman) — a collection covering all 39 operations, each with its price and unit, generated from the live contract
+- [`postman/`](postman) — a collection covering all 40 operations, each with its price and unit, generated from the live contract
 - [`spectral/`](spectral) — the ruleset the contract is linted against
 - [`tools/`](tools) — regenerates the collection from the live contract: `python tools/generate_postman.py`
 
