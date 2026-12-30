@@ -183,7 +183,7 @@ language the way Google Play spells it in the requested language.
 |---|---|
 | `any` (default) | the latest listing AppstoreSpy holds, whatever its age; a crawl only when it holds none |
 | `1d`, `7d`, `30d` | an earlier crawl up to that age, else a new crawl |
-| `live` | always a new crawl, or the one already running for this listing: use it to refresh an app |
+| `live` | always a new crawl, or the one already running for this listing |
 
 `crawled` says how old the data is, and `source` where it comes from: `crawl` (crawled while
 the call waited), `kept` (an earlier crawl) or `database` (the app as AppstoreSpy last stored
@@ -197,7 +197,8 @@ for an app that is not on Google Play.
 A call waits for a running crawl for up to about 30 seconds, then answers `202` with a
 `crawl_id` and a `result_url`. `wait=false` returns the `202` at once. Wait the seconds its
 `Retry-After` header names (10), then call `result_url`, the same path with `crawl_id`,
-`country` and `language`; repeat until it answers `200`:
+`country` and `language`. Repeat only while it answers `202`: a `200`, `404` or `502` is
+final, and each repeated `200` or `404` costs a read:
 
 ```bash
 curl -s -H 'API-KEY: YOUR_KEY' \
@@ -217,7 +218,7 @@ A crawl costs 1 credit and reading the data 1 more:
 | Served from a kept listing or the database, a kept `404` included | 1 |
 | Queued a crawl and answers with the listing or a `404` | 2 |
 | Queued a crawl and answers `202` | 1 |
-| Gets that crawl's result by `crawl_id` | 1 |
+| Gets that crawl's result by `crawl_id`, a `404` included | 1 |
 | `202` for a crawl another call queued | 0 |
 | `400`, `422`, `429` and `5xx` | 0 |
 
@@ -225,7 +226,8 @@ The `X-Cost` response header carries what was charged. A call needs 2 credits in
 to start, a call with `crawl_id` 1; what it does not use is refunded.
 
 `GET /play/apps/{id}/recrawl` is deprecated and stops working on 2027-04-15. Call the listing
-with `freshness=live` instead: it returns the data and refreshes the app in AppstoreSpy.
+with `freshness=live` instead: it returns the data and, in a language `GET /play/apps/{id}`
+takes, also refreshes the app in AppstoreSpy.
 
 ## iPhone Duo screenshots
 
