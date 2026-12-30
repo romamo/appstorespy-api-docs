@@ -169,8 +169,9 @@ curl -s -X POST -H 'API-KEY: YOUR_KEY' -H 'Content-Type: application/json' \
 any language, `GET /play/apps/{id}/listing?country=ID&language=id` returns the title, short
 and full description, what's new, icon, feature graphic, trailer, screenshots, installs,
 rating, version, developer, category, price and the other facts the store page shows. It
-reads what AppstoreSpy holds and crawls Google Play when it holds nothing. `language` takes any Google Play Console locale (`id`, `th`, `hi_IN`,
-`ur`, `fa`, `ms`, `pt_PT`, `es_ES`, `uk`, …).
+reads what AppstoreSpy holds and crawls Google Play when it holds nothing. `language` takes
+any Google Play Console locale (`id`, `th`, `hi_IN`, `ur`, `fa`, `ms`, `pt_PT`, `es_ES`,
+`uk`, …).
 
 `translated` is `true` when Google Play is showing a machine translation because the
 developer has not supplied that language; `translated_from` then names the source
@@ -205,8 +206,9 @@ curl -s -H 'API-KEY: YOUR_KEY' \
 
 A call with `crawl_id` never queues a crawl. Do not repeat a `freshness=live` call instead:
 once the crawl ends, that queues and charges a new one. If a newer crawl of the same listing
-replaced yours, the answer is the newer one's and its `crawl_id` says so; `502` means the
-crawl failed. `crawl_id` and `freshness` together answer `400`.
+replaced yours, the answer is the newer one's and its `crawl_id` says so. `502` means the
+crawl failed: the call costs nothing, and the credit of the `202` that queued the crawl goes
+back to the account that made that call. `crawl_id` and `freshness` together answer `400`.
 
 A crawl costs 1 credit and reading the data 1 more:
 
@@ -221,6 +223,9 @@ A crawl costs 1 credit and reading the data 1 more:
 
 The `X-Cost` response header carries what was charged. A call needs 2 credits in the balance
 to start, a call with `crawl_id` 1; what it does not use is refunded.
+
+`GET /play/apps/{id}/recrawl` is deprecated and stops working on 2027-04-15. Call the listing
+with `freshness=live` instead: it returns the data and refreshes the app in AppstoreSpy.
 
 ## iPhone Duo screenshots
 
